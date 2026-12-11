@@ -107,11 +107,34 @@ export function AdminLoginPage() {
             <div className="mt-5 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-200">
               <div className="flex items-center gap-2 font-semibold text-amber-300">
                 <Database className="h-4 w-4 shrink-0" />
-                <span>MongoDB Connection Required</span>
+                <span>
+                  {setupStatus.dbIssue === 'auth_failed'
+                    ? 'MongoDB Authentication Failed'
+                    : setupStatus.dbConfigured
+                      ? 'MongoDB Connection Timed Out'
+                      : 'MongoDB Connection Required'}
+                </span>
               </div>
               <p className="mt-1.5">
-                Configure <code className="font-mono text-white">MONGODB_URI</code> in your
-                environment secrets to enable administrator login and persistent storage.
+                {setupStatus.dbIssue === 'auth_failed' ? (
+                  <>
+                    Your <code className="font-mono text-white">MONGODB_URI</code> secret in this
+                    environment has an outdated username or password. Update{' '}
+                    <code className="font-mono text-white">MONGODB_URI</code> in your Secrets panel
+                    to match your active MongoDB Atlas credentials.
+                  </>
+                ) : setupStatus.dbConfigured ? (
+                  <>
+                    Unable to reach MongoDB Atlas. Ensure{' '}
+                    <code className="font-mono text-white">0.0.0.0/0</code> is allowed in MongoDB
+                    Atlas Network Access and verify <code className="font-mono text-white">MONGODB_URI</code>.
+                  </>
+                ) : (
+                  <>
+                    Configure <code className="font-mono text-white">MONGODB_URI</code> in your
+                    environment secrets to enable administrator login and persistent storage.
+                  </>
+                )}
               </p>
             </div>
           )}

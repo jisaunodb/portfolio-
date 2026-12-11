@@ -124,6 +124,8 @@ export interface AdminUser {
 
 export interface SetupStatus {
   dbConnected: boolean;
+  dbConfigured?: boolean;
+  dbIssue?: 'missing_uri' | 'auth_failed' | 'network_timeout' | 'connection_error' | null;
   cloudinaryConfigured: boolean;
   adminConfigured: boolean;
   canBootstrap: boolean;

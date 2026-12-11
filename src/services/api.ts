@@ -21,6 +21,11 @@ function resolveApiBase(): string {
   if (!RAW_API_BASE) return '';
   if (RAW_API_BASE === window.location.origin) return '';
 
+  // AI Studio preview serves frontend and Express backend together on the same .run.app origin
+  if (window.location.hostname.endsWith('.run.app')) {
+    return '';
+  }
+
   const isLocalHostBrowser =
     window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
   const pointsToLocalHost = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(RAW_API_BASE);

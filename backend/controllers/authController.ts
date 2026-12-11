@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import { isCloudinaryConfigured } from '../config/cloudinary.js';
-import { isDatabaseConnected } from '../config/db.js';
+import { getDatabaseDiagnostics, isDatabaseConnected } from '../config/db.js';
 import {
   ADMIN_COOKIE_NAME,
   getAuthCookieOptions,
@@ -22,13 +22,15 @@ function getEnvAdminCredentials(): { email: string; password: string } | null {
 }
 
 export async function getSetupStatus(_req: Request, res: Response) {
-  const dbConnected = isDatabaseConnected();
+  const db = getDatabaseDiagnostics();
   const cloudinaryConfigured = isCloudinaryConfigured();
   const envCreds = getEnvAdminCredentials();
 
-  if (!dbConnected) {
+  if (!db.connected) {
     return res.json({
       dbConnected: false,
+      dbConfigured: db.configured,
+      dbIssue: db.issue,
       cloudinaryConfigured,
       adminConfigured: Boolean(envCreds),
       canBootstrap: false,
@@ -38,6 +40,8 @@ export async function getSetupStatus(_req: Request, res: Response) {
   const adminCount = await Admin.countDocuments();
   return res.json({
     dbConnected: true,
+    dbConfigured: true,
+    dbIssue: null,
     cloudinaryConfigured,
     adminConfigured: adminCount > 0 || Boolean(envCreds),
     canBootstrap: adminCount === 0 && !envCreds,

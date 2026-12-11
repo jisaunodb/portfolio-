@@ -2,8 +2,9 @@ import mongoose from 'mongoose';
 
 export type DatabaseIssue = 'missing_uri' | 'auth_failed' | 'network_timeout' | 'connection_error' | null;
 
-let connectionPromise: Promise<typeof mongoose> | null = null;
+let connectionPromise: Promise<boolean> | null = null;
 let lastIssue: DatabaseIssue = null;
+let lastAttemptAt = 0;
 
 function readMongoUri(): string {
   const raw = process.env.MONGODB_URI?.trim() || '';
@@ -68,23 +69,43 @@ export async function connectDatabase(): Promise<boolean> {
     return true;
   }
 
-  try {
-    if (!connectionPromise) {
-      connectionPromise = mongoose.connect(uri, {
+  if (connectionPromise) {
+    return connectionPromise;
+  }
+
+  lastAttemptAt = Date.now();
+  connectionPromise = (async () => {
+    try {
+      await mongoose.connect(uri, {
         serverSelectionTimeoutMS: 7500,
         connectTimeoutMS: 7500,
         socketTimeoutMS: 10000,
         maxPoolSize: 5,
       });
+      lastIssue = null;
+      console.log('[db] Connected to MongoDB.');
+      return true;
+    } catch (err) {
+      lastIssue = classifyMongoError(err);
+      console.error('[db] MongoDB connection failed:', err instanceof Error ? err.message : err);
+      return false;
+    } finally {
+      connectionPromise = null;
     }
-    await connectionPromise;
-    lastIssue = null;
-    console.log('[db] Connected to MongoDB.');
-    return true;
-  } catch (err) {
-    connectionPromise = null;
-    lastIssue = classifyMongoError(err);
-    console.error('[db] MongoDB connection failed:', err instanceof Error ? err.message : err);
+  })();
+
+  return connectionPromise;
+}
+
+export async function ensureDatabaseConnection(): Promise<boolean> {
+  if (isDatabaseConnected()) return true;
+  if (!isDatabaseConfigured()) {
+    lastIssue = 'missing_uri';
     return false;
   }
+  if (connectionPromise) return connectionPromise;
+  if (Date.now() - lastAttemptAt < 5000) {
+    return false;
+  }
+  return connectDatabase();
 }
