@@ -57,13 +57,16 @@ function verifyMutationCsrf(req: Request): boolean {
   }
 
   const origin = req.headers.origin;
-  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '');
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '')
+    .split(',')[0]
+    .trim();
   const allowedOrigins = getAllowedOrigins();
 
   if (origin) {
+    const normalized = origin.trim().replace(/\/+$/, '');
     try {
-      const originHost = new URL(origin).host;
-      if (originHost === host || allowedOrigins.includes(origin)) {
+      const originHost = new URL(normalized).host;
+      if ((host && originHost === host) || allowedOrigins.includes(normalized)) {
         return true;
       }
     } catch {

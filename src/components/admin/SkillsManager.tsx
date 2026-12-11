@@ -138,10 +138,15 @@ export function SkillsManager({
     const swap = visible[targetIdx];
     if (!current._id || !swap._id) return;
 
+    const nextCurrentOrder =
+      current.displayOrder === swap.displayOrder ? targetIdx + 1 : swap.displayOrder;
+    const nextSwapOrder =
+      current.displayOrder === swap.displayOrder ? index + 1 : current.displayOrder;
+
     try {
       await Promise.all([
-        adminApi.updateSkill(current._id, { displayOrder: swap.displayOrder }),
-        adminApi.updateSkill(swap._id, { displayOrder: current.displayOrder }),
+        adminApi.updateSkill(current._id, { displayOrder: nextCurrentOrder }),
+        adminApi.updateSkill(swap._id, { displayOrder: nextSwapOrder }),
       ]);
       await loadSkills();
     } catch (err) {

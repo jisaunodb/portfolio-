@@ -106,10 +106,15 @@ export function ExperienceManager({ onNotify }: ExperienceManagerProps) {
     const swap = items[targetIdx];
     if (!current._id || !swap._id) return;
 
+    const nextCurrentOrder =
+      current.displayOrder === swap.displayOrder ? targetIdx + 1 : swap.displayOrder;
+    const nextSwapOrder =
+      current.displayOrder === swap.displayOrder ? index + 1 : current.displayOrder;
+
     try {
       await Promise.all([
-        adminApi.updateExperience(current._id, { displayOrder: swap.displayOrder }),
-        adminApi.updateExperience(swap._id, { displayOrder: current.displayOrder }),
+        adminApi.updateExperience(current._id, { displayOrder: nextCurrentOrder }),
+        adminApi.updateExperience(swap._id, { displayOrder: nextSwapOrder }),
       ]);
       await loadExperiences();
     } catch (err) {

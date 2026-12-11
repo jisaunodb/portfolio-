@@ -24,7 +24,10 @@ export async function connectDatabase(): Promise<boolean> {
   try {
     if (!connectionPromise) {
       connectionPromise = mongoose.connect(uri, {
-        serverSelectionTimeoutMS: 8000,
+        serverSelectionTimeoutMS: 4500,
+        connectTimeoutMS: 4500,
+        socketTimeoutMS: 8000,
+        maxPoolSize: 5,
       });
     }
     await connectionPromise;

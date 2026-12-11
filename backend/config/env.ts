@@ -11,15 +11,29 @@ export function getJwtExpiresIn(): string {
   return process.env.JWT_EXPIRES_IN?.trim() || '7d';
 }
 
+export function normalizeOrigin(url?: string | null): string {
+  if (!url) return '';
+  return url.trim().replace(/\/+$/, '');
+}
+
 export function getAllowedOrigins(): string[] {
+  const vercelUrl = process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL.trim().replace(/^https?:\/\//, '')}`
+    : undefined;
+  const vercelProdUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.trim().replace(/^https?:\/\//, '')}`
+    : undefined;
+
   const origins = [
     process.env.CLIENT_URL,
     process.env.APP_URL,
+    vercelUrl,
+    vercelProdUrl,
     'http://localhost:3000',
     'http://127.0.0.1:3000',
   ]
-    .map((v) => v?.trim())
-    .filter((v): v is string => Boolean(v));
+    .map((v) => normalizeOrigin(v))
+    .filter(Boolean);
 
   return Array.from(new Set(origins));
 }

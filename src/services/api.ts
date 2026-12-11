@@ -13,7 +13,26 @@ import type {
   SkillItem,
 } from '../types/portfolio';
 
-const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.trim() || '';
+const RAW_API_BASE =
+  (import.meta.env.VITE_API_URL as string | undefined)?.trim().replace(/\/+$/, '') || '';
+
+function resolveApiBase(): string {
+  if (typeof window === 'undefined') return RAW_API_BASE;
+  if (!RAW_API_BASE) return '';
+  if (RAW_API_BASE === window.location.origin) return '';
+
+  const isLocalHostBrowser =
+    window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  const pointsToLocalHost = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(RAW_API_BASE);
+
+  if (!isLocalHostBrowser && pointsToLocalHost) {
+    return '';
+  }
+
+  return RAW_API_BASE;
+}
+
+const API_BASE = resolveApiBase();
 
 export const apiClient = axios.create({
   baseURL: API_BASE,
@@ -27,7 +46,14 @@ export const apiClient = axios.create({
 export function extractApiError(err: unknown, fallback = 'Request failed.'): string {
   if (axios.isAxiosError(err)) {
     const data = err.response?.data as { error?: string; message?: string } | undefined;
-    return data?.error || data?.message || err.message || fallback;
+    if (data?.error || data?.message) {
+      return data.error || data.message || fallback;
+    }
+    if (err.code === 'ERR_NETWORK' || !err.response) {
+      const target = API_BASE || (typeof window !== 'undefined' ? window.location.origin : 'same-origin');
+      return `Unable to reach the server API (${target}). Remove VITE_API_URL in Vercel if frontend and backend are hosted together, then redeploy.`;
+    }
+    return err.message || fallback;
   }
   if (err instanceof Error) return err.message;
   return fallback;
