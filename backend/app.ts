@@ -91,7 +91,11 @@ export function createBackendApp() {
       if (err.message === 'Not allowed by CORS') {
         return res.status(403).json({ error: 'Origin not allowed.' });
       }
-      if (err.name === 'ValidationError' || err.name === 'CastError') {
+      if (
+        err.name === 'ValidationError' ||
+        err.name === 'CastError' ||
+        err.message.startsWith('Unsupported image format')
+      ) {
         return res.status(400).json({ error: err.message });
       }
       console.error('[api] Unhandled route error:', err);

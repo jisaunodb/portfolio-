@@ -574,10 +574,14 @@ export function ProjectsManager({
                 <span>{uploadingShot ? 'Uploading...' : 'Add Screenshot'}</span>
                 <input
                   type="file"
-                  accept="image/jpeg,image/png,image/webp,image/avif"
+                  accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
                   className="hidden"
                   disabled={uploadingShot}
-                  onChange={(e) => handleUploadScreenshot(e.target.files?.[0] ?? null)}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0] ?? null;
+                    e.target.value = '';
+                    handleUploadScreenshot(file);
+                  }}
                 />
               </label>
             </div>

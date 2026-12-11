@@ -24,8 +24,15 @@ export async function adminUploadImage(req: Request, res: Response) {
     const uploaded = await uploadImageBuffer(file.buffer, folder);
     return res.status(201).json(uploaded);
   } catch (err) {
-    return res.status(500).json({
-      error: err instanceof Error ? err.message : 'Cloudinary image upload failed.',
+    const message =
+      err instanceof Error
+        ? err.message
+        : typeof (err as { message?: unknown })?.message === 'string'
+          ? String((err as { message?: string }).message)
+          : 'Cloudinary image upload failed.';
+    console.warn('[upload] Cloudinary upload failed:', message);
+    return res.status(502).json({
+      error: `Image upload failed: ${message}`,
     });
   }
 }

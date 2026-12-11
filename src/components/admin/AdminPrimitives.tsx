@@ -209,10 +209,14 @@ export function ImageUploadField({
             <span>{uploading ? 'Uploading to Cloudinary...' : 'Upload Image'}</span>
             <input
               type="file"
-              accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml"
+              accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/svg+xml"
               className="hidden"
               disabled={uploading}
-              onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
+              onChange={(e) => {
+                const file = e.target.files?.[0] ?? null;
+                e.target.value = '';
+                handleFileChange(file);
+              }}
             />
           </label>
 

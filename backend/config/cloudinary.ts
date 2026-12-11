@@ -1,10 +1,14 @@
 import { v2 as cloudinary } from 'cloudinary';
 
+function cleanEnv(val?: string): string {
+  return (val || '').trim().replace(/^['"]|['"]$/g, '').trim();
+}
+
 export function isCloudinaryConfigured(): boolean {
   return Boolean(
-    process.env.CLOUDINARY_CLOUD_NAME?.trim() &&
-      process.env.CLOUDINARY_API_KEY?.trim() &&
-      process.env.CLOUDINARY_API_SECRET?.trim(),
+    cleanEnv(process.env.CLOUDINARY_CLOUD_NAME) &&
+      cleanEnv(process.env.CLOUDINARY_API_KEY) &&
+      cleanEnv(process.env.CLOUDINARY_API_SECRET),
   );
 }
 
@@ -14,9 +18,9 @@ export function configureCloudinary(): boolean {
   }
 
   cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME!.trim(),
-    api_key: process.env.CLOUDINARY_API_KEY!.trim(),
-    api_secret: process.env.CLOUDINARY_API_SECRET!.trim(),
+    cloud_name: cleanEnv(process.env.CLOUDINARY_CLOUD_NAME),
+    api_key: cleanEnv(process.env.CLOUDINARY_API_KEY),
+    api_secret: cleanEnv(process.env.CLOUDINARY_API_SECRET),
     secure: true,
   });
 
@@ -36,11 +40,18 @@ export async function uploadImageBuffer(
       {
         folder: `foyzur-portfolio/${folder}`,
         resource_type: 'image',
+        timeout: 25000,
         transformation: [{ quality: 'auto', fetch_format: 'auto' }],
       },
       (error, result) => {
         if (error || !result) {
-          return reject(error || new Error('Cloudinary upload failed.'));
+          const message =
+            error instanceof Error
+              ? error.message
+              : typeof (error as { message?: unknown })?.message === 'string'
+                ? String((error as { message?: string }).message)
+                : 'Cloudinary upload failed.';
+          return reject(new Error(message));
         }
         resolve({
           url: result.secure_url,

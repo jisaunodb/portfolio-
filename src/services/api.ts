@@ -49,6 +49,17 @@ export const apiClient = axios.create({
   },
 });
 
+apiClient.interceptors.request.use((config) => {
+  if (config.data instanceof FormData && config.headers) {
+    if (typeof config.headers.delete === 'function') {
+      config.headers.delete('Content-Type');
+    } else {
+      delete (config.headers as Record<string, unknown>)['Content-Type'];
+    }
+  }
+  return config;
+});
+
 export function extractApiError(err: unknown, fallback = 'Request failed.'): string {
   if (axios.isAxiosError(err)) {
     const data = err.response?.data as { error?: string; message?: string } | undefined;
@@ -58,6 +69,9 @@ export function extractApiError(err: unknown, fallback = 'Request failed.'): str
     if (err.response) {
       if (err.response.status === 404) {
         return 'API endpoint not found (404). Make sure the backend API deployment is active.';
+      }
+      if (err.response.status === 413) {
+        return 'Image file is too large for upload (max 4 MB). Please compress or resize the image.';
       }
       if (err.response.status >= 500) {
         return `Server error (${err.response.status}). Check your backend logs and database connection.`;
@@ -293,13 +307,15 @@ export const adminApi = {
 
   // Cloudinary Upload
   uploadImage: async (file: File, folder: 'projects' | 'profile' | 'services' | 'skills') => {
+    if (file.size > 4 * 1024 * 1024) {
+      throw new Error('Image file must be 4 MB or smaller. Please compress or resize it first.');
+    }
     const formData = new FormData();
     formData.append('image', file);
     formData.append('folder', folder);
     const { data } = await apiClient.post<MediaAsset>('/api/admin/upload', formData, {
       timeout: 60000,
       headers: {
-        'Content-Type': 'multipart/form-data',
         'X-Requested-With': 'XMLHttpRequest',
       },
     });
