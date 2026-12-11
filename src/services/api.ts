@@ -36,6 +36,7 @@ const API_BASE = resolveApiBase();
 
 export const apiClient = axios.create({
   baseURL: API_BASE,
+  timeout: 20000,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -49,9 +50,21 @@ export function extractApiError(err: unknown, fallback = 'Request failed.'): str
     if (data?.error || data?.message) {
       return data.error || data.message || fallback;
     }
+    if (err.response) {
+      if (err.response.status === 404) {
+        return 'API endpoint not found (404). Make sure the backend API deployment is active.';
+      }
+      if (err.response.status >= 500) {
+        return `Server error (${err.response.status}). Check your backend logs and database connection.`;
+      }
+      return `Request error (${err.response.status}). Please try again.`;
+    }
     if (err.code === 'ERR_NETWORK' || !err.response) {
       const target = API_BASE || (typeof window !== 'undefined' ? window.location.origin : 'same-origin');
-      return `Unable to reach the server API (${target}). Remove VITE_API_URL in Vercel if frontend and backend are hosted together, then redeploy.`;
+      if (RAW_API_BASE && API_BASE) {
+        return `Unable to reach the configured API (${target}). If frontend and backend are hosted together on Vercel, remove VITE_API_URL and redeploy.`;
+      }
+      return `Unable to reach the server API (${target}). Please make sure the latest code is deployed and /api/health is accessible (and check Vercel Deployment Protection if using a preview URL).`;
     }
     return err.message || fallback;
   }
@@ -279,6 +292,7 @@ export const adminApi = {
     formData.append('image', file);
     formData.append('folder', folder);
     const { data } = await apiClient.post<MediaAsset>('/api/admin/upload', formData, {
+      timeout: 60000,
       headers: {
         'Content-Type': 'multipart/form-data',
         'X-Requested-With': 'XMLHttpRequest',

@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
-import { deleteCloudinaryAsset } from '../config/cloudinary';
-import { isValidObjectId, sanitizeMediaAsset, sanitizeString } from '../middleware/validate';
-import { SKILL_CATEGORIES, Skill, type SkillCategory } from '../models/Skill';
+import { deleteCloudinaryAsset } from '../config/cloudinary.js';
+import { isValidObjectId, sanitizeMediaAsset, sanitizeString } from '../middleware/validate.js';
+import { SKILL_CATEGORIES, Skill, type SkillCategory } from '../models/Skill.js';
 
 export async function adminListSkills(_req: Request, res: Response) {
   const skills = await Skill.find().sort({ displayOrder: 1, createdAt: 1 }).lean();

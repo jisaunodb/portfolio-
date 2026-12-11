@@ -1,16 +1,16 @@
 import type { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
-import { isCloudinaryConfigured } from '../config/cloudinary';
-import { isDatabaseConnected } from '../config/db';
+import { isCloudinaryConfigured } from '../config/cloudinary.js';
+import { isDatabaseConnected } from '../config/db.js';
 import {
   ADMIN_COOKIE_NAME,
   getAuthCookieOptions,
   signAdminToken,
   type AuthenticatedRequest,
-} from '../middleware/auth';
-import { isValidEmail, sanitizeString } from '../middleware/validate';
-import { Admin } from '../models/Admin';
-import { ensureInitialContentSeeded } from '../scripts/defaults';
+} from '../middleware/auth.js';
+import { isValidEmail, sanitizeString } from '../middleware/validate.js';
+import { Admin } from '../models/Admin.js';
+import { ensureInitialContentSeeded } from '../scripts/defaults.js';
 
 function getEnvAdminCredentials(): { email: string; password: string } | null {
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
@@ -176,12 +176,22 @@ export async function loginAdmin(req: Request, res: Response) {
 
 export async function logoutAdmin(req: Request, res: Response) {
   const opts = getAuthCookieOptions(req);
-  res.clearCookie(ADMIN_COOKIE_NAME, {
+  const clearOpts: {
+    httpOnly?: boolean;
+    secure?: boolean;
+    sameSite?: boolean | 'lax' | 'strict' | 'none';
+    path: string;
+    partitioned?: boolean;
+  } = {
     httpOnly: opts.httpOnly,
     secure: opts.secure,
     sameSite: opts.sameSite,
     path: '/',
-  });
+  };
+  if (opts.partitioned) {
+    clearOpts.partitioned = true;
+  }
+  res.clearCookie(ADMIN_COOKIE_NAME, clearOpts);
   return res.json({ message: 'Logged out successfully.' });
 }
 

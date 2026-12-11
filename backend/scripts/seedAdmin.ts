@@ -1,9 +1,9 @@
 import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
-import { connectDatabase } from '../config/db';
-import { Admin } from '../models/Admin';
-import { ensureInitialContentSeeded } from './defaults';
+import { connectDatabase } from '../config/db.js';
+import { Admin } from '../models/Admin.js';
+import { ensureInitialContentSeeded } from './defaults.js';
 
 async function seedAdmin() {
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();

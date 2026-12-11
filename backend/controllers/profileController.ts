@@ -1,14 +1,14 @@
 import type { Request, Response } from 'express';
-import { deleteCloudinaryAsset } from '../config/cloudinary';
+import { deleteCloudinaryAsset } from '../config/cloudinary.js';
 import {
   isValidEmail,
   sanitizeDigitsPhone,
   sanitizeHttpUrl,
   sanitizeMediaAsset,
   sanitizeString,
-} from '../middleware/validate';
-import { Profile } from '../models/Profile';
-import { DEFAULT_PUBLIC_PROFILE } from '../scripts/defaults';
+} from '../middleware/validate.js';
+import { Profile } from '../models/Profile.js';
+import { DEFAULT_PUBLIC_PROFILE } from '../scripts/defaults.js';
 
 export async function adminGetProfile(_req: Request, res: Response) {
   let profile = await Profile.findOne({ singletonKey: 'primary' }).lean();

@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
-import { createBackendApp } from './backend/app';
-import { connectDatabase } from './backend/config/db';
+import { createBackendApp } from './backend/app.js';
+import { connectDatabase } from './backend/config/db.js';
 
 async function startServer() {
   await connectDatabase();

@@ -8,18 +8,19 @@ import {
   getPublicSettings,
   getPublicSkills,
   submitContactMessage,
-} from '../controllers/publicController';
-import { contactRateLimiter } from '../middleware/rateLimit';
+} from '../controllers/publicController.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import { contactRateLimiter } from '../middleware/rateLimit.js';
 
 const router = Router();
 
-router.get('/projects', getPublicProjects);
-router.get('/projects/:slug', getPublicProjectBySlug);
-router.get('/services', getPublicServices);
-router.get('/skills', getPublicSkills);
-router.get('/profile', getPublicProfile);
-router.get('/experiences', getPublicExperiences);
-router.get('/settings/public', getPublicSettings);
-router.post('/contact', contactRateLimiter, submitContactMessage);
+router.get('/projects', asyncHandler(getPublicProjects));
+router.get('/projects/:slug', asyncHandler(getPublicProjectBySlug));
+router.get('/services', asyncHandler(getPublicServices));
+router.get('/skills', asyncHandler(getPublicSkills));
+router.get('/profile', asyncHandler(getPublicProfile));
+router.get('/experiences', asyncHandler(getPublicExperiences));
+router.get('/settings/public', asyncHandler(getPublicSettings));
+router.post('/contact', contactRateLimiter, asyncHandler(submitContactMessage));
 
 export default router;

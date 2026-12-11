@@ -1,8 +1,8 @@
-import { Experience } from '../models/Experience';
-import { Profile } from '../models/Profile';
-import { Service } from '../models/Service';
-import { Settings } from '../models/Settings';
-import { Skill } from '../models/Skill';
+import { Experience } from '../models/Experience.js';
+import { Profile } from '../models/Profile.js';
+import { Service } from '../models/Service.js';
+import { Settings } from '../models/Settings.js';
+import { Skill } from '../models/Skill.js';
 
 export const DEFAULT_PUBLIC_PROFILE = {
   fullName: 'Foyzur Rahman',

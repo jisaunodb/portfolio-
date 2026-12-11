@@ -1,21 +1,21 @@
 import crypto from 'node:crypto';
 import type { Request, Response } from 'express';
-import { isDatabaseConnected } from '../config/db';
-import { isValidEmail, sanitizeString } from '../middleware/validate';
-import { ContactMessage } from '../models/ContactMessage';
-import { Experience } from '../models/Experience';
-import { Profile } from '../models/Profile';
-import { Project } from '../models/Project';
-import { Service } from '../models/Service';
-import { Settings } from '../models/Settings';
-import { Skill } from '../models/Skill';
+import { isDatabaseConnected } from '../config/db.js';
+import { isValidEmail, sanitizeString } from '../middleware/validate.js';
+import { ContactMessage } from '../models/ContactMessage.js';
+import { Experience } from '../models/Experience.js';
+import { Profile } from '../models/Profile.js';
+import { Project } from '../models/Project.js';
+import { Service } from '../models/Service.js';
+import { Settings } from '../models/Settings.js';
+import { Skill } from '../models/Skill.js';
 import {
   DEFAULT_EXPERIENCES_SEED,
   DEFAULT_PUBLIC_PROFILE,
   DEFAULT_PUBLIC_SETTINGS,
   DEFAULT_SERVICES_SEED,
   DEFAULT_SKILLS_SEED,
-} from '../scripts/defaults';
+} from '../scripts/defaults.js';
 
 export async function getPublicProjects(_req: Request, res: Response) {
   if (!isDatabaseConnected()) {

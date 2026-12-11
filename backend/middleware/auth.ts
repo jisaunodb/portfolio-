@@ -1,8 +1,8 @@
 import type { CookieOptions, NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import { isDatabaseConnected } from '../config/db';
-import { getAllowedOrigins, getJwtExpiresIn, getJwtSecret } from '../config/env';
-import { Admin } from '../models/Admin';
+import { isDatabaseConnected } from '../config/db.js';
+import { getAllowedOrigins, getJwtExpiresIn, getJwtSecret } from '../config/env.js';
+import { Admin } from '../models/Admin.js';
 
 export const ADMIN_COOKIE_NAME = 'admin_token';
 

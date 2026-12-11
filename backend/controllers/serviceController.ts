@@ -1,12 +1,12 @@
 import type { Request, Response } from 'express';
-import { deleteCloudinaryAsset } from '../config/cloudinary';
+import { deleteCloudinaryAsset } from '../config/cloudinary.js';
 import {
   isValidObjectId,
   sanitizeMediaAsset,
   sanitizeString,
   sanitizeStringArray,
-} from '../middleware/validate';
-import { Service } from '../models/Service';
+} from '../middleware/validate.js';
+import { Service } from '../models/Service.js';
 
 export async function adminListServices(_req: Request, res: Response) {
   const services = await Service.find().sort({ displayOrder: 1, createdAt: 1 }).lean();

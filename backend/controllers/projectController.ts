@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { deleteCloudinaryAsset } from '../config/cloudinary';
+import { deleteCloudinaryAsset } from '../config/cloudinary.js';
 import {
   isValidObjectId,
   sanitizeHttpUrl,
@@ -8,8 +8,8 @@ import {
   sanitizeString,
   sanitizeStringArray,
   toSlug,
-} from '../middleware/validate';
-import { Project } from '../models/Project';
+} from '../middleware/validate.js';
+import { Project } from '../models/Project.js';
 
 export async function adminListProjects(_req: Request, res: Response) {
   const projects = await Project.find().sort({ createdAt: -1 }).lean();

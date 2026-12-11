@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { isValidObjectId, sanitizeString } from '../middleware/validate';
-import { Experience } from '../models/Experience';
+import { isValidObjectId, sanitizeString } from '../middleware/validate.js';
+import { Experience } from '../models/Experience.js';
 
 export async function adminListExperiences(_req: Request, res: Response) {
   const experiences = await Experience.find().sort({ displayOrder: 1, createdAt: -1 }).lean();

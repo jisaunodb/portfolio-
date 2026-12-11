@@ -1,13 +1,13 @@
 import type { Request, Response } from 'express';
-import { isCloudinaryConfigured } from '../config/cloudinary';
-import { sanitizeDigitsPhone, sanitizeString } from '../middleware/validate';
-import { ContactMessage } from '../models/ContactMessage';
-import { Experience } from '../models/Experience';
-import { Project } from '../models/Project';
-import { Service } from '../models/Service';
-import { Settings } from '../models/Settings';
-import { Skill } from '../models/Skill';
-import { DEFAULT_PUBLIC_SETTINGS } from '../scripts/defaults';
+import { isCloudinaryConfigured } from '../config/cloudinary.js';
+import { sanitizeDigitsPhone, sanitizeString } from '../middleware/validate.js';
+import { ContactMessage } from '../models/ContactMessage.js';
+import { Experience } from '../models/Experience.js';
+import { Project } from '../models/Project.js';
+import { Service } from '../models/Service.js';
+import { Settings } from '../models/Settings.js';
+import { Skill } from '../models/Skill.js';
+import { DEFAULT_PUBLIC_SETTINGS } from '../scripts/defaults.js';
 
 export async function adminGetSettings(_req: Request, res: Response) {
   let settings = await Settings.findOne({ singletonKey: 'primary' }).lean();

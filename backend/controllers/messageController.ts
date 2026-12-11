@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { isValidObjectId, sanitizeString } from '../middleware/validate';
-import { ContactMessage } from '../models/ContactMessage';
+import { isValidObjectId, sanitizeString } from '../middleware/validate.js';
+import { ContactMessage } from '../models/ContactMessage.js';
 
 export async function adminListMessages(req: Request, res: Response) {
   const status = sanitizeString(req.query.status, 20);

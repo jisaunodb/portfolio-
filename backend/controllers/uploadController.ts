@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { isCloudinaryConfigured, uploadImageBuffer } from '../config/cloudinary';
-import { sanitizeString } from '../middleware/validate';
+import { isCloudinaryConfigured, uploadImageBuffer } from '../config/cloudinary.js';
+import { sanitizeString } from '../middleware/validate.js';
 
 const ALLOWED_FOLDERS = new Set(['projects', 'profile', 'services', 'skills']);
 
