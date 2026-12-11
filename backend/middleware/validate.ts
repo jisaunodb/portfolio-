@@ -77,5 +77,9 @@ export function isValidObjectId(id: unknown): id is string {
 
 export function sanitizeDigitsPhone(value: unknown): string {
   if (typeof value !== 'string') return '';
-  return value.replace(/[^\d]/g, '').slice(0, 20);
+  const digits = value.replace(/[^\d]/g, '').slice(0, 20);
+  if (/^01\d{9}$/.test(digits)) {
+    return `88${digits}`;
+  }
+  return digits;
 }

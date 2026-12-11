@@ -62,6 +62,7 @@ export function AdminDashboardPage() {
   const [overview, setOverview] = useState<DashboardOverview | null>(null);
   const [recentMessages, setRecentMessages] = useState<ContactMessageItem[]>([]);
   const [overviewLoading, setOverviewLoading] = useState(true);
+  const [overviewError, setOverviewError] = useState('');
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   // Quick-add modal triggers passed to child managers
@@ -93,12 +94,15 @@ export function AdminDashboardPage() {
 
   const loadOverview = useCallback(async () => {
     setOverviewLoading(true);
+    setOverviewError('');
     try {
       const data = await adminApi.getOverview();
       setOverview(data.overview);
       setRecentMessages(data.recentMessages);
     } catch (err) {
-      notify('error', extractApiError(err, 'Unable to load dashboard overview.'));
+      const msg = extractApiError(err, 'Unable to load dashboard overview.');
+      setOverviewError(msg);
+      notify('error', msg);
     } finally {
       setOverviewLoading(false);
     }
@@ -297,6 +301,18 @@ export function AdminDashboardPage() {
 
             {activeTab === 'dashboard' && (
               <div className="space-y-8">
+                {overviewError && (
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-5 py-3.5 text-xs text-amber-800 dark:text-amber-200">
+                    <span>{overviewError}</span>
+                    <button
+                      type="button"
+                      onClick={loadOverview}
+                      className="rounded-lg bg-amber-500/20 px-3 py-1.5 font-semibold text-amber-900 dark:text-amber-100 hover:bg-amber-500/30"
+                    >
+                      Retry Connection
+                    </button>
+                  </div>
+                )}
                 {/* KPI Cards */}
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {[

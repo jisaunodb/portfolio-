@@ -255,7 +255,8 @@ export function WhatsAppSettingsManager({
     return <div className="h-48 animate-pulse rounded-xl bg-white dark:bg-[#0D111C]" />;
   }
 
-  const digits = (settings.whatsappNumber || '').replace(/[^\d]/g, '');
+  const rawDigits = (settings.whatsappNumber || '').replace(/[^\d]/g, '');
+  const digits = /^01\d{9}$/.test(rawDigits) ? `88${rawDigits}` : rawDigits;
   const previewUrl = digits
     ? `https://wa.me/${digits}?text=${encodeURIComponent(settings.whatsappDefaultMessage || '')}`
     : '';

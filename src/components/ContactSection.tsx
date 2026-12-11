@@ -101,7 +101,10 @@ export function ContactSection({
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const whatsappDigits = (settings.whatsappNumber || '').replace(/[^\d]/g, '');
+  const rawWhatsappDigits = (settings.whatsappNumber || '').replace(/[^\d]/g, '');
+  const whatsappDigits = /^01\d{9}$/.test(rawWhatsappDigits)
+    ? `88${rawWhatsappDigits}`
+    : rawWhatsappDigits;
   const whatsappUrl =
     settings.whatsappEnabled && whatsappDigits
       ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(

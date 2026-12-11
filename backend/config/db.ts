@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { ensureInitialContentSeeded } from '../scripts/defaults.js';
 
 export type DatabaseIssue = 'missing_uri' | 'auth_failed' | 'network_timeout' | 'connection_error' | null;
 
@@ -6,6 +7,7 @@ let connectionPromise: Promise<boolean> | null = null;
 let lastIssue: DatabaseIssue = null;
 let lastAttemptAt = 0;
 let lastFailedUri = '';
+let baselineSeeded = false;
 
 function readMongoUri(): string {
   const raw = process.env.MONGODB_URI?.trim() || '';
@@ -68,6 +70,12 @@ export async function connectDatabase(): Promise<boolean> {
   if (mongoose.connection.readyState === 1) {
     lastIssue = null;
     lastFailedUri = '';
+    if (!baselineSeeded) {
+      baselineSeeded = true;
+      await ensureInitialContentSeeded().catch(() => {
+        baselineSeeded = false;
+      });
+    }
     return true;
   }
 
@@ -87,6 +95,12 @@ export async function connectDatabase(): Promise<boolean> {
       lastIssue = null;
       lastFailedUri = '';
       console.log('[db] Connected to MongoDB.');
+      if (!baselineSeeded) {
+        baselineSeeded = true;
+        await ensureInitialContentSeeded().catch(() => {
+          baselineSeeded = false;
+        });
+      }
       return true;
     } catch (err) {
       lastIssue = classifyMongoError(err);

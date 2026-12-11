@@ -6,7 +6,8 @@ interface WhatsAppFloatProps {
 }
 
 export function WhatsAppFloat({ settings }: WhatsAppFloatProps) {
-  const digits = (settings.whatsappNumber || '').replace(/[^\d]/g, '');
+  const rawDigits = (settings.whatsappNumber || '').replace(/[^\d]/g, '');
+  const digits = /^01\d{9}$/.test(rawDigits) ? `88${rawDigits}` : rawDigits;
   if (!settings.whatsappEnabled || !digits) {
     return null;
   }

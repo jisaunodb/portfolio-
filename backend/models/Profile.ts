@@ -25,7 +25,7 @@ export interface IProfile extends Document {
 const profileSchema = new Schema<IProfile>(
   {
     singletonKey: { type: String, default: 'primary', unique: true },
-    fullName: { type: String, required: true, trim: true, default: 'Foyzur Rahman' },
+    fullName: { type: String, required: true, trim: true, default: 'FOYJUR RAHMAN' },
     professionalTitle: {
       type: String,
       required: true,
@@ -49,12 +49,12 @@ const profileSchema = new Schema<IProfile>(
         'I focus on building scalable, maintainable, and user-friendly applications—bridging thoughtful frontend craft with dependable backend engineering across the full MERN stack.',
       trim: true,
     },
-    email: { type: String, default: 'contact@foyzurrahman.dev', trim: true },
+    email: { type: String, default: 'mdjisaun86@gmail.com', trim: true },
     location: { type: String, default: 'Remote / Worldwide', trim: true },
-    githubUrl: { type: String, default: 'https://github.com', trim: true },
+    githubUrl: { type: String, default: 'https://github.com/jisaunodb', trim: true },
     linkedinUrl: { type: String, default: '', trim: true },
-    facebookUrl: { type: String, default: 'https://facebook.com', trim: true },
-    whatsappNumber: { type: String, default: '', trim: true },
+    facebookUrl: { type: String, default: 'https://www.facebook.com/md.jisaun.3', trim: true },
+    whatsappNumber: { type: String, default: '8801873992652', trim: true },
     resumePdfUrl: { type: String, default: '', trim: true },
     availabilityStatus: { type: String, default: 'AVAILABLE FOR PROJECTS', trim: true },
   },

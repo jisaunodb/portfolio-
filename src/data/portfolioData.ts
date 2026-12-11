@@ -50,14 +50,14 @@ export interface ArchitectureProject {
 }
 
 export const PROFILE = {
-  name: 'Foyzur Rahman',
+  name: 'FOYJUR RAHMAN',
   title: 'MERN Stack Developer | Full-Stack Web Developer',
   availability: 'AVAILABLE FOR PROJECTS',
   intro:
     'I build scalable, modern, and high-performance web applications with clean architecture, intuitive user experiences, and powerful backend systems.',
-  email: 'contact@foyzurrahman.dev',
-  githubUrl: 'https://github.com',
-  facebookUrl: 'https://facebook.com',
+  email: 'mdjisaun86@gmail.com',
+  githubUrl: 'https://github.com/jisaunodb',
+  facebookUrl: 'https://www.facebook.com/md.jisaun.3',
   focusAreas: [
     'MERN Stack Development',
     'Full-Stack Web Applications',

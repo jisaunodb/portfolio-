@@ -18,28 +18,28 @@ import type {
 } from '../types/portfolio';
 
 const FALLBACK_PROFILE: PublicProfile = {
-  fullName: 'Foyzur Rahman',
+  fullName: 'FOYJUR RAHMAN',
   professionalTitle: 'MERN Stack Developer | Full-Stack Web Developer',
   profilePicture: { url: '', publicId: '' },
   shortIntroduction:
     'I build scalable, modern, and high-performance web applications with clean architecture, intuitive user experiences, and powerful backend systems.',
   aboutDescription:
     'I focus on building scalable, maintainable, and user-friendly applications—bridging thoughtful frontend craft with dependable backend engineering across the full MERN stack.',
-  email: 'contact@foyzurrahman.dev',
+  email: 'mdjisaun86@gmail.com',
   location: 'Remote / Worldwide',
-  githubUrl: 'https://github.com',
+  githubUrl: 'https://github.com/jisaunodb',
   linkedinUrl: '',
-  facebookUrl: 'https://facebook.com',
-  whatsappNumber: '',
+  facebookUrl: 'https://www.facebook.com/md.jisaun.3',
+  whatsappNumber: '8801873992652',
   resumePdfUrl: '',
   availabilityStatus: 'AVAILABLE FOR PROJECTS',
 };
 
 const FALLBACK_SETTINGS: PublicSettings = {
-  whatsappNumber: '',
-  whatsappEnabled: false,
+  whatsappNumber: '8801873992652',
+  whatsappEnabled: true,
   whatsappDefaultMessage:
-    'Hello Foyzur, I visited your portfolio and would like to discuss a project.',
+    'Hello FOYJUR RAHMAN, I visited your portfolio and would like to discuss a project.',
 };
 
 export function HomePage() {

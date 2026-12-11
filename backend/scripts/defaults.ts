@@ -5,28 +5,28 @@ import { Settings } from '../models/Settings.js';
 import { Skill } from '../models/Skill.js';
 
 export const DEFAULT_PUBLIC_PROFILE = {
-  fullName: 'Foyzur Rahman',
+  fullName: 'FOYJUR RAHMAN',
   professionalTitle: 'MERN Stack Developer | Full-Stack Web Developer',
   profilePicture: { url: '', publicId: '' },
   shortIntroduction:
     'I build scalable, modern, and high-performance web applications with clean architecture, intuitive user experiences, and powerful backend systems.',
   aboutDescription:
     'I focus on building scalable, maintainable, and user-friendly applications—bridging thoughtful frontend craft with dependable backend engineering across the full MERN stack.',
-  email: 'contact@foyzurrahman.dev',
+  email: 'mdjisaun86@gmail.com',
   location: 'Remote / Worldwide',
-  githubUrl: 'https://github.com',
+  githubUrl: 'https://github.com/jisaunodb',
   linkedinUrl: '',
-  facebookUrl: 'https://facebook.com',
-  whatsappNumber: '',
+  facebookUrl: 'https://www.facebook.com/md.jisaun.3',
+  whatsappNumber: '8801873992652',
   resumePdfUrl: '',
   availabilityStatus: 'AVAILABLE FOR PROJECTS',
 };
 
 export const DEFAULT_PUBLIC_SETTINGS = {
-  whatsappNumber: '',
-  whatsappEnabled: false,
+  whatsappNumber: '8801873992652',
+  whatsappEnabled: true,
   whatsappDefaultMessage:
-    'Hello Foyzur, I visited your portfolio and would like to discuss a project.',
+    'Hello FOYJUR RAHMAN, I visited your portfolio and would like to discuss a project.',
 };
 
 export const DEFAULT_SERVICES_SEED = [
@@ -213,20 +213,57 @@ export const DEFAULT_EXPERIENCES_SEED = [
 ];
 
 export async function ensureInitialContentSeeded(): Promise<void> {
-  const [profileCount, settingsCount, serviceCount, skillCount, expCount] = await Promise.all([
-    Profile.countDocuments(),
-    Settings.countDocuments(),
+  const [existingProfile, existingSettings, serviceCount, skillCount, expCount] = await Promise.all([
+    Profile.findOne({ singletonKey: 'primary' }),
+    Settings.findOne({ singletonKey: 'primary' }),
     Service.countDocuments(),
     Skill.countDocuments(),
     Experience.countDocuments(),
   ]);
 
-  if (profileCount === 0) {
+  if (!existingProfile) {
     await Profile.create({ singletonKey: 'primary', ...DEFAULT_PUBLIC_PROFILE });
+  } else {
+    let profileChanged = false;
+    if (existingProfile.fullName === 'Foyzur Rahman') {
+      existingProfile.fullName = DEFAULT_PUBLIC_PROFILE.fullName;
+      profileChanged = true;
+    }
+    if (existingProfile.email === 'contact@foyzurrahman.dev' || !existingProfile.email) {
+      existingProfile.email = DEFAULT_PUBLIC_PROFILE.email;
+      profileChanged = true;
+    }
+    if (existingProfile.facebookUrl === 'https://facebook.com' || !existingProfile.facebookUrl) {
+      existingProfile.facebookUrl = DEFAULT_PUBLIC_PROFILE.facebookUrl;
+      profileChanged = true;
+    }
+    if (existingProfile.githubUrl === 'https://github.com' || !existingProfile.githubUrl) {
+      existingProfile.githubUrl = DEFAULT_PUBLIC_PROFILE.githubUrl;
+      profileChanged = true;
+    }
+    if (!existingProfile.whatsappNumber) {
+      existingProfile.whatsappNumber = DEFAULT_PUBLIC_PROFILE.whatsappNumber;
+      profileChanged = true;
+    }
+    if (profileChanged) {
+      await existingProfile.save();
+    }
   }
-  if (settingsCount === 0) {
+
+  if (!existingSettings) {
     await Settings.create({ singletonKey: 'primary', ...DEFAULT_PUBLIC_SETTINGS });
+  } else if (!existingSettings.whatsappNumber && !existingSettings.whatsappEnabled) {
+    existingSettings.whatsappNumber = DEFAULT_PUBLIC_SETTINGS.whatsappNumber;
+    existingSettings.whatsappEnabled = true;
+    if (
+      !existingSettings.whatsappDefaultMessage ||
+      existingSettings.whatsappDefaultMessage.includes('Hello Foyzur,')
+    ) {
+      existingSettings.whatsappDefaultMessage = DEFAULT_PUBLIC_SETTINGS.whatsappDefaultMessage;
+    }
+    await existingSettings.save();
   }
+
   if (serviceCount === 0) {
     await Service.insertMany(DEFAULT_SERVICES_SEED);
   }

@@ -12,11 +12,11 @@ export interface ISettings extends Document {
 const settingsSchema = new Schema<ISettings>(
   {
     singletonKey: { type: String, default: 'primary', unique: true },
-    whatsappNumber: { type: String, default: '', trim: true, maxlength: 30 },
-    whatsappEnabled: { type: Boolean, default: false },
+    whatsappNumber: { type: String, default: '8801873992652', trim: true, maxlength: 30 },
+    whatsappEnabled: { type: Boolean, default: true },
     whatsappDefaultMessage: {
       type: String,
-      default: 'Hello Foyzur, I visited your portfolio and would like to discuss a project.',
+      default: 'Hello FOYJUR RAHMAN, I visited your portfolio and would like to discuss a project.',
       trim: true,
       maxlength: 400,
     },

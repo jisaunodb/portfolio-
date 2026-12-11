@@ -7,17 +7,17 @@ import { extractApiError, publicApi } from '../services/api';
 import type { ProjectItem, PublicProfile } from '../types/portfolio';
 
 const DEFAULT_PROFILE: PublicProfile = {
-  fullName: 'Foyzur Rahman',
+  fullName: 'FOYJUR RAHMAN',
   professionalTitle: 'MERN Stack Developer | Full-Stack Web Developer',
   profilePicture: { url: '', publicId: '' },
   shortIntroduction: '',
   aboutDescription: '',
-  email: '',
+  email: 'mdjisaun86@gmail.com',
   location: '',
-  githubUrl: '',
+  githubUrl: 'https://github.com/jisaunodb',
   linkedinUrl: '',
-  facebookUrl: '',
-  whatsappNumber: '',
+  facebookUrl: 'https://www.facebook.com/md.jisaun.3',
+  whatsappNumber: '8801873992652',
   resumePdfUrl: '',
   availabilityStatus: '',
 };
