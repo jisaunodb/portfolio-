@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import type { Request, Response } from 'express';
-import { isDatabaseConnected } from '../config/db.js';
+import { getDatabaseDiagnostics, isDatabaseConnected } from '../config/db.js';
 import { isValidEmail, sanitizeString } from '../middleware/validate.js';
 import { ContactMessage } from '../models/ContactMessage.js';
 import { Experience } from '../models/Experience.js';
@@ -124,8 +124,14 @@ export async function getPublicSettings(_req: Request, res: Response) {
 
 export async function submitContactMessage(req: Request, res: Response) {
   if (!isDatabaseConnected()) {
+    const db = getDatabaseDiagnostics();
+    const errorMsg = !db.configured
+      ? 'MONGODB_URI is missing in this Vercel environment. Enable Production & Preview for MONGODB_URI in Vercel and redeploy.'
+      : db.issue === 'auth_failed'
+        ? 'MongoDB authentication failed. Verify your MONGODB_URI username/password (URL-encode special characters).'
+        : 'Unable to reach MongoDB Atlas. Allow 0.0.0.0/0 in MongoDB Atlas Network Access and verify MONGODB_URI.';
     return res.status(503).json({
-      error: 'Database is not connected yet. Configure MONGODB_URI to store contact submissions.',
+      error: errorMsg,
     });
   }
 

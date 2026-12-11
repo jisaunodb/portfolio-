@@ -3,7 +3,7 @@ import cors from 'cors';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import helmet from 'helmet';
 import multer from 'multer';
-import { isDatabaseConnected } from './config/db.js';
+import { getDatabaseDiagnostics } from './config/db.js';
 import { getAllowedOrigins, normalizeOrigin } from './config/env.js';
 import adminRoutes from './routes/adminRoutes.js';
 import authRoutes from './routes/authRoutes.js';
@@ -60,9 +60,12 @@ export function createBackendApp() {
   app.use(cookieParser());
 
   app.get('/api/health', (_req, res) => {
+    const db = getDatabaseDiagnostics();
     res.json({
       ok: true,
-      dbConnected: isDatabaseConnected(),
+      dbConnected: db.connected,
+      dbConfigured: db.configured,
+      dbIssue: db.issue,
       timestamp: new Date().toISOString(),
     });
   });
