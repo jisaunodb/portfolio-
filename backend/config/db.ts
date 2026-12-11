@@ -5,6 +5,7 @@ export type DatabaseIssue = 'missing_uri' | 'auth_failed' | 'network_timeout' | 
 let connectionPromise: Promise<boolean> | null = null;
 let lastIssue: DatabaseIssue = null;
 let lastAttemptAt = 0;
+let lastFailedUri = '';
 
 function readMongoUri(): string {
   const raw = process.env.MONGODB_URI?.trim() || '';
@@ -60,12 +61,13 @@ export async function connectDatabase(): Promise<boolean> {
   const uri = readMongoUri();
   if (!uri) {
     lastIssue = 'missing_uri';
-    console.warn('[db] MONGODB_URI is not set. Running without active MongoDB connection.');
+    console.warn('[db] MONGODB_URI is not set. Running with read-only fallback content.');
     return false;
   }
 
   if (mongoose.connection.readyState === 1) {
     lastIssue = null;
+    lastFailedUri = '';
     return true;
   }
 
@@ -83,11 +85,14 @@ export async function connectDatabase(): Promise<boolean> {
         maxPoolSize: 5,
       });
       lastIssue = null;
+      lastFailedUri = '';
       console.log('[db] Connected to MongoDB.');
       return true;
     } catch (err) {
       lastIssue = classifyMongoError(err);
-      console.error('[db] MongoDB connection failed:', err instanceof Error ? err.message : err);
+      lastFailedUri = uri;
+      const reason = err instanceof Error ? err.message : String(err);
+      console.warn(`[db] MongoDB unavailable (${lastIssue}): ${reason}`);
       return false;
     } finally {
       connectionPromise = null;
@@ -99,11 +104,15 @@ export async function connectDatabase(): Promise<boolean> {
 
 export async function ensureDatabaseConnection(): Promise<boolean> {
   if (isDatabaseConnected()) return true;
-  if (!isDatabaseConfigured()) {
+  const uri = readMongoUri();
+  if (!uri) {
     lastIssue = 'missing_uri';
     return false;
   }
   if (connectionPromise) return connectionPromise;
+  if (lastIssue === 'auth_failed' && lastFailedUri === uri && Date.now() - lastAttemptAt < 60000) {
+    return false;
+  }
   if (Date.now() - lastAttemptAt < 5000) {
     return false;
   }
