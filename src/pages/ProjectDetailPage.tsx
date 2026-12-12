@@ -64,10 +64,10 @@ export function ProjectDetailPage() {
   return (
     <div className="min-h-screen bg-[#07090F] text-[#E6EAF2] flex flex-col">
       <Navbar profile={profile} />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-14 lg:px-10">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:px-10">
         <Link
           to="/#work"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 transition-colors hover:text-white"
+          className="inline-flex min-h-[40px] items-center gap-2 text-xs font-semibold text-slate-400 transition-colors hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Portfolio</span>
@@ -110,18 +110,18 @@ export function ProjectDetailPage() {
                 )}
               </div>
 
-              <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl break-words">
                 {project.title}
               </h1>
-              <p className="mt-3 text-base text-slate-300">{project.shortDescription}</p>
+              <p className="mt-3 text-sm sm:text-base text-slate-300 break-words">{project.shortDescription}</p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 {project.liveDemoUrl && (
                   <a
                     href={project.liveDemoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#2563EB]"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#2563EB]"
                   >
                     <ExternalLink className="h-4 w-4" />
                     <span>Live Demo</span>
@@ -132,7 +132,7 @@ export function ProjectDetailPage() {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#0D111C] px-5 py-2.5 text-xs font-semibold text-slate-200 hover:border-white/30 hover:text-white"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#0D111C] px-5 py-2.5 text-xs font-semibold text-slate-200 hover:border-white/30 hover:text-white"
                   >
                     <Github className="h-4 w-4" />
                     <span>GitHub Repository</span>
@@ -153,17 +153,17 @@ export function ProjectDetailPage() {
             )}
 
             <div className="grid gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-8">
+              <div className="min-w-0 lg:col-span-8">
                 <h2 className="font-display text-lg font-semibold text-white">Overview</h2>
-                <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-300">
+                <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-300 break-words">
                   {project.fullDescription}
                 </p>
               </div>
-              <div className="rounded-xl border border-white/[0.08] bg-[#0D111C] p-6 lg:col-span-4 h-fit">
+              <div className="min-w-0 rounded-xl border border-white/[0.08] bg-[#0D111C] p-5 sm:p-6 lg:col-span-4 h-fit">
                 <h2 className="font-display text-sm font-semibold text-white">Technologies</h2>
                 <ul className="mt-3 space-y-2 font-mono text-xs text-slate-300">
                   {(project.technologies || []).map((t) => (
-                    <li key={t}>{t}</li>
+                    <li key={t} className="break-words">{t}</li>
                   ))}
                 </ul>
               </div>

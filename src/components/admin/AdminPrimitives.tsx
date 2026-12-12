@@ -18,7 +18,7 @@ export function ToastStack({
 }) {
   if (toasts.length === 0) return null;
   return (
-    <div className="fixed right-5 bottom-5 z-50 flex flex-col gap-2 max-w-sm">
+    <div className="fixed right-3 left-3 bottom-3 sm:left-auto sm:right-5 sm:bottom-5 z-50 flex flex-col gap-2 sm:max-w-sm">
       {toasts.map((t) => (
         <div
           key={t.id}
@@ -119,27 +119,27 @@ export function AdminModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 sm:p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className={`max-h-[90vh] w-full ${maxWidth} overflow-y-auto rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#0D111C] p-6 shadow-2xl`}
+        className={`max-h-[92vh] w-full ${maxWidth} overflow-y-auto rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#0D111C] p-4 sm:p-6 shadow-2xl`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/[0.08] pb-4">
-          <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+        <div className="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-white/[0.08] pb-3.5 sm:pb-4">
+          <h3 className="font-display text-base sm:text-lg font-semibold text-slate-900 dark:text-white truncate">
             {title}
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg border border-slate-200 dark:border-white/15 p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-white/15 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="mt-5">{children}</div>
+        <div className="mt-4 sm:mt-5">{children}</div>
       </div>
     </div>
   );

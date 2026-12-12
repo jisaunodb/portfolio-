@@ -148,11 +148,11 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
   );
 
   return (
-    <section id="about" className="border-t border-white/[0.08] bg-[#090C14] py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <section id="about" className="border-t border-white/[0.08] bg-[#090C14] py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+        <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="min-w-0 lg:col-span-7">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#38BDF8]">
               01. About &amp; Engineering Philosophy
             </p>
@@ -164,7 +164,7 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
             </h2>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
               {profile.aboutDescription}
             </p>
@@ -189,14 +189,14 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
         </div>
 
         {/* Main Split: 4 Engineering Pillars + Dynamic Experience Timeline */}
-        <div className="mt-14 grid gap-12 lg:grid-cols-12">
-          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
+        <div className="mt-10 sm:mt-14 grid gap-8 lg:gap-12 lg:grid-cols-12">
+          <div className="grid min-w-0 gap-5 sm:gap-6 sm:grid-cols-2 lg:col-span-7">
             {pillars.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <article
                   key={pillar.title}
-                  className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0D111C] p-6 transition-colors duration-150 hover:border-white/[0.16]"
+                  className="flex min-w-0 flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0D111C] p-5 sm:p-6 transition-colors duration-150 hover:border-white/[0.16]"
                 >
                   <div>
                     <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-[#131929] text-[#60A5FA]">
@@ -215,8 +215,8 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
           </div>
 
           {/* Dynamic Experience & Education Timeline */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#0D111C] p-6 sm:p-8 lg:col-span-5">
-            <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+          <div className="min-w-0 rounded-xl border border-white/[0.08] bg-[#0D111C] p-5 sm:p-8 lg:col-span-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 border-b border-white/[0.08] pb-4">
               <div>
                 <h3 className="font-display text-lg font-semibold text-white">
                   Experience &amp; Milestones
@@ -235,7 +235,7 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
                 No experience entries published yet.
               </p>
             ) : (
-              <div className="relative mt-6 space-y-5">
+              <div className="relative mt-6 space-y-4 sm:space-y-5">
                 <div
                   aria-hidden="true"
                   className="absolute top-3 bottom-3 left-[11px] w-px bg-white/[0.1]"
@@ -249,7 +249,7 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
                       key={key}
                       type="button"
                       onClick={() => setActiveExpKey(key)}
-                      className={`relative flex w-full items-start gap-4 rounded-lg p-3 text-left transition-colors duration-150 ${
+                      className={`relative flex w-full items-start gap-3 sm:gap-4 rounded-lg p-2.5 sm:p-3 text-left transition-colors duration-150 ${
                         isSelected ? 'bg-[#141A29]' : 'hover:bg-white/[0.03]'
                       }`}
                     >
@@ -295,7 +295,7 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
         </div>
 
         {/* Dynamic Technical Skills Matrix (No fake percentages) */}
-        <div className="mt-16 rounded-xl border border-white/[0.08] bg-[#0D111C] p-6 sm:p-8">
+        <div className="mt-12 sm:mt-16 rounded-xl border border-white/[0.08] bg-[#0D111C] p-5 sm:p-8">
           <div className="flex flex-col gap-4 border-b border-white/[0.08] pb-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h3 className="font-display text-lg font-semibold text-white">
@@ -307,11 +307,11 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
             </div>
 
             {activeCategories.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.08] bg-[#07090F] p-1">
+              <div className="flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.08] bg-[#07090F] p-1 max-w-full">
                 <button
                   type="button"
                   onClick={() => setSelectedSkillCategory('All')}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                  className={`rounded-md px-2.5 sm:px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                     selectedSkillCategory === 'All'
                       ? 'bg-[#3B82F6] text-white'
                       : 'text-slate-400 hover:text-white'
@@ -324,7 +324,7 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
                     key={cat}
                     type="button"
                     onClick={() => setSelectedSkillCategory(cat)}
-                    className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                    className={`rounded-md px-2.5 sm:px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                       selectedSkillCategory === cat
                         ? 'bg-[#3B82F6] text-white'
                         : 'text-slate-400 hover:text-white'
@@ -381,8 +381,8 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
         </div>
 
         {/* Editable Statistics Row */}
-        <div className="mt-10 rounded-xl border border-white/[0.08] bg-[#0D111C] p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+        <div className="mt-8 sm:mt-10 rounded-xl border border-white/[0.08] bg-[#0D111C] p-5 sm:p-8">
+          <div className="flex flex-col items-start justify-between gap-4 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center">
             <div>
               <h3 className="font-display text-lg font-semibold text-white">
                 Editable Portfolio Statistics
@@ -438,11 +438,11 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
             </div>
           </div>
 
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((stat) => (
               <div
                 key={stat.id}
-                className="flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#101524] p-5"
+                className="flex min-w-0 flex-col justify-between rounded-lg border border-white/[0.07] bg-[#101524] p-4 sm:p-5"
               >
                 {isEditingStats ? (
                   <div className="space-y-3">

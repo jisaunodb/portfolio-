@@ -43,7 +43,7 @@ export function ProfileManager({
   return (
     <form
       onSubmit={handleSave}
-      className="space-y-6 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0D111C] p-6"
+      className="space-y-6 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0D111C] p-4 sm:p-6"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -209,7 +209,7 @@ export function ProfileManager({
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#2563EB] disabled:opacity-60"
+          className="inline-flex min-h-[42px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#2563EB] disabled:opacity-60"
         >
           <Save className="h-4 w-4" />
           <span>{saving ? 'Saving...' : 'Save Profile Settings'}</span>
@@ -264,13 +264,13 @@ export function WhatsAppSettingsManager({
   return (
     <form
       onSubmit={handleSave}
-      className="max-w-2xl space-y-5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0D111C] p-6"
+      className="max-w-2xl space-y-5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0D111C] p-4 sm:p-6"
     >
-      <div className="flex items-center gap-3 border-b border-slate-200 dark:border-white/[0.08] pb-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+      <div className="flex items-start sm:items-center gap-3 border-b border-slate-200 dark:border-white/[0.08] pb-4">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
           <MessageCircle className="h-5 w-5" />
         </div>
-        <div>
+        <div className="min-w-0">
           <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
             WhatsApp Click-to-Chat Integration
           </h3>
@@ -280,8 +280,8 @@ export function WhatsAppSettingsManager({
         </div>
       </div>
 
-      <label className="flex items-center justify-between rounded-lg border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#07090F] px-4 py-3">
-        <div>
+      <label className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#07090F] px-4 py-3">
+        <div className="min-w-0">
           <p className="text-xs font-semibold text-slate-900 dark:text-white">
             Enable Public WhatsApp Button
           </p>
@@ -293,7 +293,7 @@ export function WhatsAppSettingsManager({
           type="checkbox"
           checked={settings.whatsappEnabled}
           onChange={(e) => setSettings({ ...settings, whatsappEnabled: e.target.checked })}
-          className="h-4 w-4 rounded border-slate-300 text-[#3B82F6]"
+          className="h-4 w-4 shrink-0 rounded border-slate-300 text-[#3B82F6]"
         />
       </label>
 
@@ -341,7 +341,7 @@ export function WhatsAppSettingsManager({
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#2563EB] disabled:opacity-60"
+          className="inline-flex min-h-[42px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#2563EB] disabled:opacity-60"
         >
           <Save className="h-4 w-4" />
           <span>{saving ? 'Saving...' : 'Save WhatsApp Settings'}</span>

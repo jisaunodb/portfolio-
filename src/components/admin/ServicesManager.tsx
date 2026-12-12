@@ -189,14 +189,14 @@ export function ServicesManager({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-slate-500 dark:text-slate-400">
           Public visitors only view active services, sorted by display order.
         </p>
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 hover:bg-[#2563EB]"
+          className="inline-flex min-h-[40px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 hover:bg-[#2563EB]"
         >
           <Plus className="h-4 w-4" />
           <span>Add Service</span>
@@ -215,95 +215,169 @@ export function ServicesManager({
             No services found. Add your first service above.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#101524] text-slate-600 dark:text-slate-400">
-                <tr>
-                  <th className="px-4 py-3 font-semibold">Order</th>
-                  <th className="px-4 py-3 font-semibold">Service Name</th>
-                  <th className="px-4 py-3 font-semibold">Icon</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-4 py-3 font-semibold text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
-                {services.map((svc, idx) => (
-                  <tr
-                    key={svc._id || svc.name}
-                    className="transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.02]"
-                  >
-                    <td className="px-4 py-3.5 tabular-nums whitespace-nowrap">
-                      <div className="inline-flex items-center gap-1.5">
-                        <span className="font-mono text-slate-600 dark:text-slate-300">
-                          {svc.displayOrder}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => handleMove(idx, -1)}
-                          disabled={idx === 0}
-                          aria-label="Move up"
-                          className="p-0.5 text-slate-400 hover:text-slate-900 dark:hover:text-white disabled:opacity-30"
-                        >
-                          <ArrowUp className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleMove(idx, 1)}
-                          disabled={idx === services.length - 1}
-                          aria-label="Move down"
-                          className="p-0.5 text-slate-400 hover:text-slate-900 dark:hover:text-white disabled:opacity-30"
-                        >
-                          <ArrowDown className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3.5">
-                      <p className="font-semibold text-slate-900 dark:text-white">{svc.name}</p>
-                      <p className="mt-0.5 text-slate-500 dark:text-slate-400 truncate max-w-md">
+          <>
+            {/* Mobile Card List */}
+            <div className="divide-y divide-slate-100 dark:divide-white/[0.06] md:hidden">
+              {services.map((svc, idx) => (
+                <div key={svc._id || svc.name} className="space-y-3 p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-sm text-slate-900 dark:text-white">
+                        {svc.name}
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
                         {svc.shortDescription}
                       </p>
-                    </td>
-                    <td className="px-4 py-3.5 font-mono text-slate-500 dark:text-slate-400">
-                      {svc.icon}
-                    </td>
-                    <td className="px-4 py-3.5 whitespace-nowrap">
+                    </div>
+                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400 shrink-0">
+                      #{svc.displayOrder}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={() => handleToggleActive(svc)}
                         className={`font-medium underline-offset-4 hover:underline ${
-                          svc.isActive
-                            ? 'text-emerald-600 dark:text-emerald-400'
-                            : 'text-slate-400'
+                          svc.isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'
                         }`}
                       >
                         {svc.isActive ? 'Active' : 'Inactive'}
                       </button>
-                    </td>
-                    <td className="px-4 py-3.5 text-right whitespace-nowrap">
-                      <div className="inline-flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => openEditModal(svc)}
-                          aria-label={`Edit ${svc.name}`}
-                          className="rounded p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white"
-                        >
-                          <Edit3 className="h-4 w-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeleteTarget(svc)}
-                          aria-label={`Delete ${svc.name}`}
-                          className="rounded p-1.5 text-slate-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </td>
+                      <span className="font-mono text-slate-500 dark:text-slate-400">{svc.icon}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleMove(idx, -1)}
+                        disabled={idx === 0}
+                        aria-label="Move up"
+                        className="rounded-lg border border-slate-200 dark:border-white/10 p-1.5 text-slate-400 disabled:opacity-30"
+                      >
+                        <ArrowUp className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleMove(idx, 1)}
+                        disabled={idx === services.length - 1}
+                        aria-label="Move down"
+                        className="rounded-lg border border-slate-200 dark:border-white/10 p-1.5 text-slate-400 disabled:opacity-30"
+                      >
+                        <ArrowDown className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openEditModal(svc)}
+                        aria-label={`Edit ${svc.name}`}
+                        className="rounded-lg border border-slate-200 dark:border-white/10 p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                      >
+                        <Edit3 className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(svc)}
+                        aria-label={`Delete ${svc.name}`}
+                        className="rounded-lg border border-slate-200 dark:border-white/10 p-1.5 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#101524] text-slate-600 dark:text-slate-400">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold">Order</th>
+                    <th className="px-4 py-3 font-semibold">Service Name</th>
+                    <th className="px-4 py-3 font-semibold">Icon</th>
+                    <th className="px-4 py-3 font-semibold">Status</th>
+                    <th className="px-4 py-3 font-semibold text-right">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
+                  {services.map((svc, idx) => (
+                    <tr
+                      key={svc._id || svc.name}
+                      className="transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.02]"
+                    >
+                      <td className="px-4 py-3.5 tabular-nums whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1.5">
+                          <span className="font-mono text-slate-600 dark:text-slate-300">
+                            {svc.displayOrder}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleMove(idx, -1)}
+                            disabled={idx === 0}
+                            aria-label="Move up"
+                            className="p-0.5 text-slate-400 hover:text-slate-900 dark:hover:text-white disabled:opacity-30"
+                          >
+                            <ArrowUp className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleMove(idx, 1)}
+                            disabled={idx === services.length - 1}
+                            aria-label="Move down"
+                            className="p-0.5 text-slate-400 hover:text-slate-900 dark:hover:text-white disabled:opacity-30"
+                          >
+                            <ArrowDown className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <p className="font-semibold text-slate-900 dark:text-white">{svc.name}</p>
+                        <p className="mt-0.5 text-slate-500 dark:text-slate-400 truncate max-w-md">
+                          {svc.shortDescription}
+                        </p>
+                      </td>
+                      <td className="px-4 py-3.5 font-mono text-slate-500 dark:text-slate-400">
+                        {svc.icon}
+                      </td>
+                      <td className="px-4 py-3.5 whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleActive(svc)}
+                          className={`font-medium underline-offset-4 hover:underline ${
+                            svc.isActive
+                              ? 'text-emerald-600 dark:text-emerald-400'
+                              : 'text-slate-400'
+                          }`}
+                        >
+                          {svc.isActive ? 'Active' : 'Inactive'}
+                        </button>
+                      </td>
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openEditModal(svc)}
+                            aria-label={`Edit ${svc.name}`}
+                            className="rounded p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white"
+                          >
+                            <Edit3 className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDeleteTarget(svc)}
+                            aria-label={`Delete ${svc.name}`}
+                            className="rounded p-1.5 text-slate-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 

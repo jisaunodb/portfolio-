@@ -57,10 +57,10 @@ export function ServicesSection({ services, onSelectService }: ServicesSectionPr
   };
 
   return (
-    <section id="services" className="border-t border-white/[0.08] bg-[#07090F] py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+    <section id="services" className="border-t border-white/[0.08] bg-[#07090F] py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="min-w-0 lg:col-span-7">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#A78BFA]">
               02. Specialized Capabilities
             </p>
@@ -85,7 +85,7 @@ export function ServicesSection({ services, onSelectService }: ServicesSectionPr
             No active services available at the moment.
           </div>
         ) : (
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 sm:mt-14 grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service, idx) => {
               const Icon = iconMap[service.icon?.toLowerCase()] ?? Layers;
               const styles = accentPalette[idx % accentPalette.length];
@@ -98,7 +98,7 @@ export function ServicesSection({ services, onSelectService }: ServicesSectionPr
               return (
                 <article
                   key={service._id || service.name}
-                  className={`group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0C101B]/90 p-7 backdrop-blur-sm transition-all duration-200 ${styles.hoverBorder} hover:bg-[#101625]`}
+                  className={`group flex min-w-0 flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0C101B]/90 p-5 sm:p-7 backdrop-blur-sm transition-all duration-200 ${styles.hoverBorder} hover:bg-[#101625]`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-4">
@@ -151,7 +151,7 @@ export function ServicesSection({ services, onSelectService }: ServicesSectionPr
                     <button
                       type="button"
                       onClick={() => handleInquire(service.name)}
-                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 transition-colors duration-150 group-hover:text-[#67E8F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-sm"
+                      className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-slate-200 transition-colors duration-150 group-hover:text-[#67E8F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-sm"
                     >
                       <span>Discuss this service</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />

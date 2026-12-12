@@ -97,13 +97,13 @@ export function MessagesManager({ onNotify, onDataChanged }: MessagesManagerProp
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 w-full lg:w-auto">
           <form
             onSubmit={(e) => {
               e.preventDefault();
               loadMessages();
             }}
-            className="relative"
+            className="relative w-full sm:w-64"
           >
             <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
@@ -111,17 +111,17 @@ export function MessagesManager({ onNotify, onDataChanged }: MessagesManagerProp
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, email, subject..."
-              className="w-64 rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] py-2 pr-3 pl-9 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#3B82F6] focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] py-2 pr-3 pl-9 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#3B82F6] focus:outline-none"
             />
           </form>
 
-          <div className="inline-flex rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] p-1">
+          <div className="inline-flex w-full sm:w-auto rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] p-1">
             {(['all', 'unread', 'read', 'replied'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setStatusFilter(tab)}
-                className={`rounded-md px-3 py-1 text-xs font-medium capitalize transition-colors ${
+                className={`flex-1 sm:flex-initial rounded-md px-3 py-1.5 sm:py-1 text-xs font-medium capitalize transition-colors ${
                   statusFilter === tab
                     ? 'bg-[#3B82F6] text-white'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -137,7 +137,7 @@ export function MessagesManager({ onNotify, onDataChanged }: MessagesManagerProp
           value={sort}
           onChange={(e) => setSort(e.target.value as 'newest' | 'oldest')}
           aria-label="Sort messages"
-          className="w-40 rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-[#3B82F6] focus:outline-none"
+          className="w-full sm:w-44 rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-[#3B82F6] focus:outline-none"
         >
           <option value="newest">Newest First</option>
           <option value="oldest">Oldest First</option>
@@ -156,67 +156,123 @@ export function MessagesManager({ onNotify, onDataChanged }: MessagesManagerProp
             No contact messages match your current filters.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#101524] text-slate-600 dark:text-slate-400">
-                <tr>
-                  <th className="px-4 py-3 font-semibold">Sender</th>
-                  <th className="px-4 py-3 font-semibold">Subject &amp; Type</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-4 py-3 font-semibold">Received</th>
-                  <th className="px-4 py-3 font-semibold text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
-                {messages.map((msg) => (
-                  <tr
-                    key={msg._id}
-                    className="transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.02]"
-                  >
-                    <td className="px-4 py-3.5">
-                      <p className="font-semibold text-slate-900 dark:text-white">{msg.fullName}</p>
-                      <p className="text-slate-500 dark:text-slate-400">{msg.email}</p>
-                    </td>
-                    <td className="px-4 py-3.5">
-                      <p className="font-medium text-slate-800 dark:text-slate-200 truncate max-w-xs">
-                        {msg.subject}
+          <>
+            {/* Mobile Card List */}
+            <div className="divide-y divide-slate-100 dark:divide-white/[0.06] md:hidden">
+              {messages.map((msg) => (
+                <div key={msg._id} className="space-y-2.5 p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-sm text-slate-900 dark:text-white truncate">
+                        {msg.fullName}
                       </p>
-                      <p className="text-slate-500 dark:text-slate-400">
-                        {msg.projectType}
-                        {msg.budget ? ` · ${msg.budget}` : ''}
+                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                        {msg.email}
                       </p>
-                    </td>
-                    <td className="px-4 py-3.5 capitalize whitespace-nowrap">
-                      <span className={statusColor(msg.status)}>{msg.status}</span>
-                    </td>
-                    <td className="px-4 py-3.5 font-mono text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
+                    </div>
+                    <span className={`capitalize text-xs shrink-0 ${statusColor(msg.status)}`}>
+                      {msg.status}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="font-medium text-xs text-slate-800 dark:text-slate-200 truncate">
+                      {msg.subject}
+                    </p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      {msg.projectType}
+                      {msg.budget ? ` · ${msg.budget}` : ''}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                       {new Date(msg.createdAt).toLocaleDateString()}
-                    </td>
-                    <td className="px-4 py-3.5 text-right whitespace-nowrap">
-                      <div className="inline-flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handleOpenMessage(msg)}
-                          aria-label={`Read message from ${msg.fullName}`}
-                          className="rounded p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white"
-                        >
-                          <Eye className="h-4 w-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeleteTarget(msg)}
-                          aria-label={`Delete message from ${msg.fullName}`}
-                          className="rounded p-1.5 text-slate-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </td>
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleOpenMessage(msg)}
+                        aria-label={`Read message from ${msg.fullName}`}
+                        className="rounded-lg border border-slate-200 dark:border-white/10 p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                      >
+                        <Eye className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(msg)}
+                        aria-label={`Delete message from ${msg.fullName}`}
+                        className="rounded-lg border border-slate-200 dark:border-white/10 p-1.5 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#101524] text-slate-600 dark:text-slate-400">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold">Sender</th>
+                    <th className="px-4 py-3 font-semibold">Subject &amp; Type</th>
+                    <th className="px-4 py-3 font-semibold">Status</th>
+                    <th className="px-4 py-3 font-semibold">Received</th>
+                    <th className="px-4 py-3 font-semibold text-right">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
+                  {messages.map((msg) => (
+                    <tr
+                      key={msg._id}
+                      className="transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.02]"
+                    >
+                      <td className="px-4 py-3.5">
+                        <p className="font-semibold text-slate-900 dark:text-white">{msg.fullName}</p>
+                        <p className="text-slate-500 dark:text-slate-400">{msg.email}</p>
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <p className="font-medium text-slate-800 dark:text-slate-200 truncate max-w-xs">
+                          {msg.subject}
+                        </p>
+                        <p className="text-slate-500 dark:text-slate-400">
+                          {msg.projectType}
+                          {msg.budget ? ` · ${msg.budget}` : ''}
+                        </p>
+                      </td>
+                      <td className="px-4 py-3.5 capitalize whitespace-nowrap">
+                        <span className={statusColor(msg.status)}>{msg.status}</span>
+                      </td>
+                      <td className="px-4 py-3.5 font-mono text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
+                        {new Date(msg.createdAt).toLocaleDateString()}
+                      </td>
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleOpenMessage(msg)}
+                            aria-label={`Read message from ${msg.fullName}`}
+                            className="rounded p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white"
+                          >
+                            <Eye className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDeleteTarget(msg)}
+                            aria-label={`Delete message from ${msg.fullName}`}
+                            className="rounded p-1.5 text-slate-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 
@@ -264,7 +320,7 @@ export function MessagesManager({ onNotify, onDataChanged }: MessagesManagerProp
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-white/[0.08] pt-4">
+            <div className="flex flex-col gap-3 border-t border-slate-200 dark:border-white/[0.08] pt-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap gap-2">
                 {(['unread', 'read', 'replied'] as const).map((st) => (
                   <button
@@ -285,7 +341,7 @@ export function MessagesManager({ onNotify, onDataChanged }: MessagesManagerProp
               <a
                 href={`mailto:${selected.email}?subject=${encodeURIComponent(`Re: ${selected.subject}`)}`}
                 onClick={() => handleStatusChange(selected._id, 'replied')}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2563EB]"
+                className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2563EB]"
               >
                 <Mail className="h-3.5 w-3.5" />
                 <span>Reply via Email</span>

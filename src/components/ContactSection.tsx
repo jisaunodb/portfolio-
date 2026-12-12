@@ -123,11 +123,11 @@ export function ContactSection({
   );
 
   return (
-    <section id="contact" className="border-t border-white/[0.08] bg-[#07090F] py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-12">
+    <section id="contact" className="border-t border-white/[0.08] bg-[#07090F] py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#A78BFA]">
               04. Let&apos;s Work Together
             </p>
@@ -181,24 +181,24 @@ export function ContactSection({
                   rel="noreferrer"
                   className="flex items-center justify-between gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3.5 text-sm font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/20 hover:text-white"
                 >
-                  <span className="inline-flex items-center gap-2.5">
-                    <MessageCircle className="h-4 w-4" />
-                    <span>Message Directly on WhatsApp</span>
+                  <span className="inline-flex min-w-0 items-center gap-2.5">
+                    <MessageCircle className="h-4 w-4 shrink-0" />
+                    <span className="truncate">Message Directly on WhatsApp</span>
                   </span>
-                  <span className="font-mono text-xs">Chat now</span>
+                  <span className="font-mono text-xs shrink-0">Chat now</span>
                 </a>
               )}
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {profile.githubUrl && (
                   <a
                     href={profile.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#0D111C] px-4 py-3 text-sm font-medium text-slate-300 transition-colors hover:border-white/20 hover:text-white"
+                    className="flex min-w-0 items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#0D111C] px-4 py-3 text-sm font-medium text-slate-300 transition-colors hover:border-white/20 hover:text-white"
                   >
-                    <Github className="h-4 w-4 text-slate-400" />
-                    <span>GitHub</span>
+                    <Github className="h-4 w-4 shrink-0 text-slate-400" />
+                    <span className="truncate">GitHub</span>
                   </a>
                 )}
                 {profile.linkedinUrl ? (
@@ -206,20 +206,20 @@ export function ContactSection({
                     href={profile.linkedinUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#0D111C] px-4 py-3 text-sm font-medium text-slate-300 transition-colors hover:border-white/20 hover:text-white"
+                    className="flex min-w-0 items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#0D111C] px-4 py-3 text-sm font-medium text-slate-300 transition-colors hover:border-white/20 hover:text-white"
                   >
-                    <Linkedin className="h-4 w-4 text-slate-400" />
-                    <span>LinkedIn</span>
+                    <Linkedin className="h-4 w-4 shrink-0 text-slate-400" />
+                    <span className="truncate">LinkedIn</span>
                   </a>
                 ) : profile.facebookUrl ? (
                   <a
                     href={profile.facebookUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#0D111C] px-4 py-3 text-sm font-medium text-slate-300 transition-colors hover:border-white/20 hover:text-white"
+                    className="flex min-w-0 items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#0D111C] px-4 py-3 text-sm font-medium text-slate-300 transition-colors hover:border-white/20 hover:text-white"
                   >
-                    <Share2 className="h-4 w-4 text-slate-400" />
-                    <span>Facebook</span>
+                    <Share2 className="h-4 w-4 shrink-0 text-slate-400" />
+                    <span className="truncate">Facebook</span>
                   </a>
                 ) : null}
               </div>
@@ -227,7 +227,7 @@ export function ContactSection({
           </div>
 
           {/* Right Column: MongoDB Contact Form */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#0D111C] p-6 sm:p-8 lg:col-span-7">
+          <div className="min-w-0 rounded-xl border border-white/[0.08] bg-[#0D111C] p-5 sm:p-8 lg:col-span-7">
             {successMsg ? (
               <div className="flex flex-col items-start justify-center py-8">
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#06B6D4]/30 bg-[#06B6D4]/15 text-[#67E8F9]">
@@ -384,14 +384,14 @@ export function ContactSection({
                   </p>
                 )}
 
-                <div className="flex items-center justify-between gap-4 pt-1">
+                <div className="flex flex-col-reverse items-start justify-between gap-3 pt-1 sm:flex-row sm:items-center sm:gap-4">
                   <span className="text-xs text-slate-400">
                     Stored securely in database
                   </span>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#3B82F6] px-6 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#2563EB] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
+                    className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-6 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#2563EB] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
                   >
                     <span>{submitting ? 'Sending...' : 'Send Message'}</span>
                     <Send className="h-4 w-4" />

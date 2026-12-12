@@ -229,26 +229,26 @@ export function ProjectsManager({
   return (
     <div className="space-y-6">
       {/* Toolbar */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 w-full sm:w-auto">
+          <div className="relative w-full sm:w-60">
             <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search projects..."
-              className="w-60 rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] py-2 pr-3 pl-9 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#3B82F6] focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] py-2 pr-3 pl-9 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#3B82F6] focus:outline-none"
             />
           </div>
 
-          <div className="inline-flex rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] p-1">
+          <div className="inline-flex w-full sm:w-auto rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] p-1">
             {(['all', 'published', 'draft'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setStatusFilter(tab)}
-                className={`rounded-md px-3 py-1 text-xs font-medium capitalize transition-colors ${
+                className={`flex-1 sm:flex-initial rounded-md px-3 py-1.5 sm:py-1 text-xs font-medium capitalize transition-colors ${
                   statusFilter === tab
                     ? 'bg-[#3B82F6] text-white'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -263,7 +263,7 @@ export function ProjectsManager({
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 hover:bg-[#2563EB]"
+          className="inline-flex min-h-[40px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 hover:bg-[#2563EB]"
         >
           <FolderPlus className="h-4 w-4" />
           <span>Add Project</span>
@@ -296,49 +296,36 @@ export function ProjectsManager({
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#101524] text-slate-600 dark:text-slate-400">
-                <tr>
-                  <th className="px-4 py-3 font-semibold">Project</th>
-                  <th className="px-4 py-3 font-semibold">Category</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-4 py-3 font-semibold">Featured</th>
-                  <th className="px-4 py-3 font-semibold text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
-                {filtered.map((proj) => (
-                  <tr
-                    key={proj._id}
-                    className="transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.02]"
-                  >
-                    <td className="px-4 py-3.5">
-                      <div className="flex items-center gap-3">
-                        <div className="h-10 w-16 shrink-0 overflow-hidden rounded border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#07090F]">
-                          {proj.thumbnail?.url ? (
-                            <img
-                              src={proj.thumbnail.url}
-                              alt={proj.title}
-                              referrerPolicy="no-referrer"
-                              className="h-full w-full object-cover"
-                            />
-                          ) : null}
-                        </div>
-                        <div className="min-w-0">
-                          <p className="font-semibold text-slate-900 dark:text-white truncate max-w-xs">
-                            {proj.title}
-                          </p>
-                          <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-xs">
-                            /{proj.slug}
-                          </p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3.5 text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                      {proj.category}
-                    </td>
-                    <td className="px-4 py-3.5 whitespace-nowrap">
+          <>
+            {/* Mobile Card List */}
+            <div className="divide-y divide-slate-100 dark:divide-white/[0.06] md:hidden">
+              {filtered.map((proj) => (
+                <div key={proj._id} className="space-y-3 p-4">
+                  <div className="flex items-start gap-3">
+                    <div className="h-12 w-20 shrink-0 overflow-hidden rounded border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#07090F]">
+                      {proj.thumbnail?.url ? (
+                        <img
+                          src={proj.thumbnail.url}
+                          alt={proj.title}
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover"
+                        />
+                      ) : null}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-semibold text-sm text-slate-900 dark:text-white truncate">
+                        {proj.title}
+                      </p>
+                      <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        /{proj.slug}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                        {proj.category}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                    <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={() => handleToggleStatus(proj)}
@@ -350,47 +337,139 @@ export function ProjectsManager({
                       >
                         {proj.status === 'published' ? 'Published' : 'Draft'}
                       </button>
-                    </td>
-                    <td className="px-4 py-3.5 whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => handleToggleFeatured(proj)}
-                        aria-label="Toggle featured"
                         className={`inline-flex items-center gap-1 font-medium ${
                           proj.featured
                             ? 'text-[#3B82F6] dark:text-[#60A5FA]'
-                            : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'
+                            : 'text-slate-400'
                         }`}
                       >
                         <Star className={`h-3.5 w-3.5 ${proj.featured ? 'fill-current' : ''}`} />
                         <span>{proj.featured ? 'Featured' : 'Standard'}</span>
                       </button>
-                    </td>
-                    <td className="px-4 py-3.5 text-right whitespace-nowrap">
-                      <div className="inline-flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => openEditModal(proj)}
-                          aria-label={`Edit ${proj.title}`}
-                          className="rounded p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white"
-                        >
-                          <Edit3 className="h-4 w-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeleteTarget(proj)}
-                          aria-label={`Delete ${proj.title}`}
-                          className="rounded p-1.5 text-slate-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </td>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openEditModal(proj)}
+                        aria-label={`Edit ${proj.title}`}
+                        className="rounded-lg border border-slate-200 dark:border-white/10 p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                      >
+                        <Edit3 className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(proj)}
+                        aria-label={`Delete ${proj.title}`}
+                        className="rounded-lg border border-slate-200 dark:border-white/10 p-2 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#101524] text-slate-600 dark:text-slate-400">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold">Project</th>
+                    <th className="px-4 py-3 font-semibold">Category</th>
+                    <th className="px-4 py-3 font-semibold">Status</th>
+                    <th className="px-4 py-3 font-semibold">Featured</th>
+                    <th className="px-4 py-3 font-semibold text-right">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
+                  {filtered.map((proj) => (
+                    <tr
+                      key={proj._id}
+                      className="transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.02]"
+                    >
+                      <td className="px-4 py-3.5">
+                        <div className="flex items-center gap-3">
+                          <div className="h-10 w-16 shrink-0 overflow-hidden rounded border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#07090F]">
+                            {proj.thumbnail?.url ? (
+                              <img
+                                src={proj.thumbnail.url}
+                                alt={proj.title}
+                                referrerPolicy="no-referrer"
+                                className="h-full w-full object-cover"
+                              />
+                            ) : null}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-semibold text-slate-900 dark:text-white truncate max-w-xs">
+                              {proj.title}
+                            </p>
+                            <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-xs">
+                              /{proj.slug}
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3.5 text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                        {proj.category}
+                      </td>
+                      <td className="px-4 py-3.5 whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleStatus(proj)}
+                          className={`font-medium underline-offset-4 hover:underline ${
+                            proj.status === 'published'
+                              ? 'text-emerald-600 dark:text-emerald-400'
+                              : 'text-amber-600 dark:text-amber-400'
+                          }`}
+                        >
+                          {proj.status === 'published' ? 'Published' : 'Draft'}
+                        </button>
+                      </td>
+                      <td className="px-4 py-3.5 whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleFeatured(proj)}
+                          aria-label="Toggle featured"
+                          className={`inline-flex items-center gap-1 font-medium ${
+                            proj.featured
+                              ? 'text-[#3B82F6] dark:text-[#60A5FA]'
+                              : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'
+                          }`}
+                        >
+                          <Star className={`h-3.5 w-3.5 ${proj.featured ? 'fill-current' : ''}`} />
+                          <span>{proj.featured ? 'Featured' : 'Standard'}</span>
+                        </button>
+                      </td>
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openEditModal(proj)}
+                            aria-label={`Edit ${proj.title}`}
+                            className="rounded p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white"
+                          >
+                            <Edit3 className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDeleteTarget(proj)}
+                            aria-label={`Delete ${proj.title}`}
+                            className="rounded p-1.5 text-slate-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 
@@ -587,7 +666,7 @@ export function ProjectsManager({
             </div>
 
             {form.screenshots.length > 0 && (
-              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {form.screenshots.map((shot, idx) => (
                   <div
                     key={`${shot.url}-${idx}`}
@@ -628,28 +707,28 @@ export function ProjectsManager({
             <span>Mark as Featured Project</span>
           </label>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-white/[0.08] pt-4">
+          <div className="flex flex-col-reverse gap-3 border-t border-slate-200 dark:border-white/[0.08] pt-4 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="button"
               onClick={() => setPreviewProject(form)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/15 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.04]"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/15 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.04]"
             >
               <Eye className="h-3.5 w-3.5" />
               <span>Preview Before Publishing</span>
             </button>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:items-center sm:gap-3">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg border border-slate-200 dark:border-white/15 px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300"
+                className="min-h-[38px] rounded-lg border border-slate-200 dark:border-white/15 px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-[#3B82F6] px-5 py-2 text-xs font-semibold text-white hover:bg-[#2563EB] disabled:opacity-60"
+                className="min-h-[38px] rounded-lg bg-[#3B82F6] px-5 py-2 text-xs font-semibold text-white hover:bg-[#2563EB] disabled:opacity-60"
               >
                 {saving ? 'Saving...' : editingId ? 'Update Project' : 'Save Project'}
               </button>

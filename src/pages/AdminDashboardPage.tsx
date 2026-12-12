@@ -242,31 +242,31 @@ export function AdminDashboardPage() {
         {/* Main Content Viewport */}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Top Header */}
-          <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-slate-200 dark:border-white/[0.08] bg-white/90 dark:bg-[#0B0E17]/90 px-6 backdrop-blur-md">
-            <div className="flex items-center gap-3 min-w-0">
+          <header className="sticky top-0 z-20 flex h-14 sm:h-16 items-center justify-between gap-2 sm:gap-4 border-b border-slate-200 dark:border-white/[0.08] bg-white/90 dark:bg-[#0B0E17]/90 px-4 sm:px-6 backdrop-blur-md">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Open sidebar"
-                className="rounded-lg border border-slate-200 dark:border-white/10 p-2 text-slate-600 dark:text-slate-300 lg:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 lg:hidden shrink-0"
               >
                 <Menu className="h-4 w-4" />
               </button>
               <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 truncate">
-                <span>Admin</span>
-                <span aria-hidden="true">/</span>
+                <span className="hidden sm:inline">Admin</span>
+                <span className="hidden sm:inline" aria-hidden="true">/</span>
                 <span className="font-semibold text-slate-900 dark:text-white truncate">
                   {currentTabTitle}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
                 aria-label="Toggle dark or light theme"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/12 px-3 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.05] whitespace-nowrap shrink-0"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/12 px-2.5 sm:px-3 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.05] whitespace-nowrap shrink-0"
               >
                 {theme === 'dark' ? (
                   <>
@@ -283,18 +283,19 @@ export function AdminDashboardPage() {
 
               <Link
                 to="/"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/12 px-3 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.05] whitespace-nowrap shrink-0"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/12 px-2.5 sm:px-3 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.05] whitespace-nowrap shrink-0"
               >
-                <span>View Portfolio</span>
+                <span className="hidden sm:inline">View Portfolio</span>
+                <span className="sm:hidden">Portfolio</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </Link>
             </div>
           </header>
 
           {/* Content Body */}
-          <main className="mx-auto w-full max-w-6xl flex-1 p-6 lg:p-8">
-            <div className="mb-6">
-              <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:p-8">
+            <div className="mb-5 sm:mb-6">
+              <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                 {currentTabTitle}
               </h1>
             </div>
@@ -363,47 +364,49 @@ export function AdminDashboardPage() {
                 </div>
 
                 {/* Quick Actions */}
-                <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0D111C] p-5">
-                  <span className="mr-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <div className="flex flex-col gap-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0D111C] p-4 sm:p-5 sm:flex-row sm:flex-wrap sm:items-center">
+                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 sm:mr-2">
                     Quick Actions:
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => handleQuickAdd('projects')}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2563EB]"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    <span>Quick Add Project</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleQuickAdd('services')}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/15 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#3B82F6]"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    <span>Quick Add Service</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleQuickAdd('skills')}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/15 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#3B82F6]"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    <span>Quick Add Skill</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('whatsapp')}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/15 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#3B82F6]"
-                  >
-                    <Settings2 className="h-3.5 w-3.5" />
-                    <span>WhatsApp Config</span>
-                  </button>
+                  <div className="grid grid-cols-1 min-[440px]:grid-cols-2 sm:flex sm:flex-wrap gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => handleQuickAdd('projects')}
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2563EB]"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>Quick Add Project</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleQuickAdd('services')}
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/15 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#3B82F6]"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>Quick Add Service</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleQuickAdd('skills')}
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/15 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#3B82F6]"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>Quick Add Skill</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('whatsapp')}
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/15 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#3B82F6]"
+                    >
+                      <Settings2 className="h-3.5 w-3.5" />
+                      <span>WhatsApp Config</span>
+                    </button>
+                  </div>
                 </div>
 
                 {/* Recent Contact Messages */}
                 <div className="rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0D111C]">
-                  <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/[0.08] px-6 py-4">
+                  <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/[0.08] px-4 py-3.5 sm:px-6 sm:py-4">
                     <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
                       Recent Contact Messages
                     </h2>
@@ -437,7 +440,7 @@ export function AdminDashboardPage() {
                           key={msg._id}
                           type="button"
                           onClick={() => setActiveTab('messages')}
-                          className="flex w-full items-center justify-between gap-4 px-6 py-3.5 text-left text-xs transition-colors hover:bg-slate-50 dark:hover:bg-white/[0.02]"
+                          className="flex w-full items-center justify-between gap-3 sm:gap-4 px-4 py-3 sm:px-6 sm:py-3.5 text-left text-xs transition-colors hover:bg-slate-50 dark:hover:bg-white/[0.02]"
                         >
                           <div className="min-w-0">
                             <p className="font-semibold text-slate-900 dark:text-white truncate">

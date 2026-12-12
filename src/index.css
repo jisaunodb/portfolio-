@@ -13,6 +13,11 @@
     background-color: #07090F;
     color: #E6EAF2;
     scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {

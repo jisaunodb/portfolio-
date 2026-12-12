@@ -76,17 +76,17 @@ export function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-[#07090F] bg-architectural-grid px-6 py-12 text-[#E6EAF2]">
+    <div className="flex min-h-screen flex-col justify-center bg-[#07090F] bg-architectural-grid px-4 py-8 sm:px-6 sm:py-12 text-[#E6EAF2]">
       <div className="mx-auto w-full max-w-md">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-xs font-medium text-slate-400 transition-colors hover:text-white"
+          className="inline-flex min-h-[40px] items-center gap-2 text-xs font-medium text-slate-400 transition-colors hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Public Portfolio</span>
         </Link>
 
-        <div className="mt-6 rounded-xl border border-white/[0.1] bg-[#0D111C] p-7 sm:p-8 shadow-2xl">
+        <div className="mt-5 sm:mt-6 rounded-xl border border-white/[0.1] bg-[#0D111C] p-5 sm:p-8 shadow-2xl">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#3B82F6]/30 bg-[#3B82F6]/15 text-[#60A5FA]">
               {isBootstrapMode ? <ShieldCheck className="h-5 w-5" /> : <Lock className="h-5 w-5" />}

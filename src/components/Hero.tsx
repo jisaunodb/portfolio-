@@ -87,18 +87,18 @@ export function Hero({ profile }: HeroProps) {
         className="pointer-events-none absolute top-20 right-[-6%] h-[460px] w-[460px] rounded-full bg-[#8B5CF6]/12 blur-[130px]"
       />
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-6 py-14 lg:px-10 lg:py-16">
-        <div className="grid w-full items-stretch gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
+        <div className="grid w-full items-stretch gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Column */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-center lg:col-span-6"
+            className="flex min-w-0 flex-col justify-center lg:col-span-6"
           >
-            <div className="mb-6 flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-md border border-[#3B82F6]/30 bg-[#101420] px-3 py-1.5 font-mono text-xs font-medium tracking-[0.14em] text-[#67E8F9]">
-                <span className="h-1.5 w-1.5 bg-[#06B6D4]" aria-hidden="true" />
+            <div className="mb-5 sm:mb-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <span className="inline-flex items-center gap-2 rounded-md border border-[#3B82F6]/30 bg-[#101420] px-2.5 py-1 sm:px-3 sm:py-1.5 font-mono text-[11px] sm:text-xs font-medium tracking-[0.12em] sm:tracking-[0.14em] text-[#67E8F9]">
+                <span className="h-1.5 w-1.5 shrink-0 bg-[#06B6D4]" aria-hidden="true" />
                 {profile.availabilityStatus || 'AVAILABLE FOR PROJECTS'}
               </span>
               {profile.location && (
@@ -143,10 +143,10 @@ export function Hero({ profile }: HeroProps) {
               {profile.shortIntroduction}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <a
                 href="#work"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#3B82F6] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
               >
                 Explore My Work
                 <ArrowUpRight className="h-4 w-4" />
@@ -154,7 +154,7 @@ export function Hero({ profile }: HeroProps) {
 
               <a
                 href="#contact"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-[#101420]/80 px-6 py-3 text-sm font-semibold text-slate-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#8B5CF6]/60 hover:bg-[#141926] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#101420]/80 px-6 py-3 text-sm font-semibold text-slate-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#8B5CF6]/60 hover:bg-[#141926] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
               >
                 Let&apos;s Work Together
               </a>
@@ -164,7 +164,7 @@ export function Hero({ profile }: HeroProps) {
                   href={profile.resumePdfUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 px-2 py-2 text-xs font-semibold text-slate-300 whitespace-nowrap shrink-0 transition-colors hover:text-[#67E8F9]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 px-2 py-2 text-xs font-semibold text-slate-300 whitespace-nowrap shrink-0 transition-colors hover:text-[#67E8F9]"
                 >
                   <FileText className="h-4 w-4" />
                   <span>Resume</span>
@@ -173,7 +173,7 @@ export function Hero({ profile }: HeroProps) {
             </div>
 
             {/* Social & Direct Links */}
-            <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/[0.08] pt-6 text-sm text-slate-400">
+            <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/[0.08] pt-6 text-sm text-slate-400">
               {profile.githubUrl && (
                 <a
                   href={profile.githubUrl}
@@ -247,11 +247,11 @@ export function Hero({ profile }: HeroProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-center lg:col-span-6"
+            className="flex min-w-0 flex-col justify-center lg:col-span-6"
           >
-            <div className="relative rounded-xl border border-white/[0.1] bg-[#0D111C]/90 shadow-2xl backdrop-blur-md">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3">
-                <div className="flex items-center gap-1.5 overflow-x-auto">
+            <div className="relative overflow-hidden rounded-xl border border-white/[0.1] bg-[#0D111C]/90 shadow-2xl backdrop-blur-md">
+              <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] px-3 sm:px-4 py-2.5 sm:py-3">
+                <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-0.5">
                   {HERO_CODE_TABS.map((tab) => {
                     const Icon = techLayerIcons[tab.id] ?? FileCode2;
                     const isActive = tab.id === activeTab.id;
@@ -303,11 +303,11 @@ export function Hero({ profile }: HeroProps) {
                 </span>
               </div>
 
-              <div className="overflow-x-auto px-4 py-4 font-mono text-[12.5px] leading-6">
-                <div className="min-w-[460px]">
+              <div className="overflow-x-auto px-3 sm:px-4 py-3.5 sm:py-4 font-mono text-[11.5px] sm:text-[12.5px] leading-5 sm:leading-6">
+                <div className="w-max min-w-full">
                   {activeTab.lines.map((line, index) => (
                     <div key={`${activeTab.id}-${index}`} className="flex">
-                      <span className="w-8 select-none pr-4 text-right text-slate-600 tabular-nums">
+                      <span className="w-6 sm:w-8 select-none pr-3 sm:pr-4 text-right text-slate-600 tabular-nums shrink-0">
                         {index + 1}
                       </span>
                       <span className={`${getTokenClass(line.highlight)} whitespace-pre`}>

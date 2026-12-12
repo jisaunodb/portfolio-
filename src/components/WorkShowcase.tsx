@@ -44,10 +44,10 @@ export function WorkShowcase({ projects, loading }: WorkShowcaseProps) {
   };
 
   return (
-    <section id="work" className="border-t border-white/[0.08] bg-[#090C14] py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <section id="work" className="border-t border-white/[0.08] bg-[#090C14] py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl min-w-0">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#38BDF8]">
               03. Published Projects &amp; Case Studies
             </p>
@@ -67,7 +67,7 @@ export function WorkShowcase({ projects, loading }: WorkShowcaseProps) {
             <div
               role="tablist"
               aria-label="Filter projects by category"
-              className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.08] bg-[#0D111C] p-1 self-start lg:self-auto"
+              className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg border border-white/[0.08] bg-[#0D111C] p-1 self-start lg:self-auto"
             >
               {categories.map((cat) => {
                 const active = filter === cat;
@@ -119,15 +119,15 @@ export function WorkShowcase({ projects, loading }: WorkShowcaseProps) {
             </p>
           </div>
         ) : (
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 sm:mt-12 grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visibleProjects.map((project, idx) => {
               const dateLabel = formatDate(project.completionDate);
               return (
                 <article
                   key={project._id}
-                  className={`group flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#0D111C] transition-colors duration-150 hover:border-[#3B82F6]/45 ${
+                  className={`group flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#0D111C] transition-colors duration-150 hover:border-[#3B82F6]/45 ${
                     filter === 'All' && idx === 0 && project.featured && visibleProjects.length > 2
-                      ? 'lg:col-span-2'
+                      ? 'md:col-span-2'
                       : ''
                   }`}
                 >
@@ -151,7 +151,7 @@ export function WorkShowcase({ projects, loading }: WorkShowcaseProps) {
                       )}
                     </div>
 
-                    <div className="p-6">
+                    <div className="p-5 sm:p-6">
                       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
                         <span className="font-medium text-[#67E8F9]">{project.category}</span>
                         {project.featured && (
@@ -172,17 +172,17 @@ export function WorkShowcase({ projects, loading }: WorkShowcaseProps) {
                         )}
                       </div>
 
-                      <h3 className="mt-2.5 font-display text-xl font-semibold tracking-tight text-white">
+                      <h3 className="mt-2.5 font-display text-xl font-semibold tracking-tight text-white break-words">
                         {project.title}
                       </h3>
 
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-300 break-words">
                         {project.shortDescription}
                       </p>
                     </div>
                   </div>
 
-                  <div className="border-t border-white/[0.07] px-6 py-5">
+                  <div className="border-t border-white/[0.07] px-5 py-4 sm:px-6 sm:py-5">
                     {project.technologies?.length > 0 && (
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-400">
                         {project.technologies.map((tech, tIdx) => (
@@ -246,15 +246,15 @@ export function WorkShowcase({ projects, loading }: WorkShowcaseProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-project-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-sm"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-white/[0.12] bg-[#0B0F19] p-6 sm:p-8 shadow-2xl"
+            className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-white/[0.12] bg-[#0B0F19] p-4 sm:p-8 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-5">
-              <div>
+            <div className="flex items-start justify-between gap-3 sm:gap-4 border-b border-white/[0.08] pb-4 sm:pb-5">
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
                   <span className="font-medium text-[#67E8F9]">{selectedProject.category}</span>
                   {selectedProject.completionDate && (
@@ -269,7 +269,7 @@ export function WorkShowcase({ projects, loading }: WorkShowcaseProps) {
                 </div>
                 <h3
                   id="modal-project-title"
-                  className="mt-1.5 font-display text-2xl font-bold text-white"
+                  className="mt-1.5 font-display text-xl sm:text-2xl font-bold text-white break-words"
                 >
                   {selectedProject.title}
                 </h3>
@@ -278,7 +278,7 @@ export function WorkShowcase({ projects, loading }: WorkShowcaseProps) {
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close modal"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 text-slate-300 transition-colors hover:border-white/30 hover:text-white"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 text-slate-300 transition-colors hover:border-white/30 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -342,20 +342,20 @@ export function WorkShowcase({ projects, loading }: WorkShowcaseProps) {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
+              <div className="flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-5 sm:flex-row sm:items-center">
                 <Link
                   to={`/projects/${selectedProject.slug}`}
                   className="text-xs font-medium text-slate-400 hover:text-white"
                 >
                   Open dedicated project page
                 </Link>
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                   {selectedProject.githubUrl && (
                     <a
                       href={selectedProject.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-4 py-2 text-xs font-medium text-slate-200 hover:border-white/30 hover:text-white"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-white/15 px-4 py-2 text-xs font-medium text-slate-200 hover:border-white/30 hover:text-white"
                     >
                       <Github className="h-3.5 w-3.5" />
                       <span>Repository</span>
@@ -366,7 +366,7 @@ export function WorkShowcase({ projects, loading }: WorkShowcaseProps) {
                       href={selectedProject.liveDemoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2563EB]"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2563EB]"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       <span>Live Demo</span>
