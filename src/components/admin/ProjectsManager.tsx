@@ -10,7 +10,7 @@ import {
   Star,
   Trash2,
 } from 'lucide-react';
-import { adminApi, extractApiError } from '../../services/api';
+import { adminApi, extractApiError, normalizeUrlInput } from '../../services/api';
 import type { MediaAsset, ProjectItem } from '../../types/portfolio';
 import { AdminModal, ConfirmModal, ImageUploadField } from './AdminPrimitives';
 
@@ -120,10 +120,14 @@ export function ProjectsManager({
       return;
     }
 
+    const computedSlug = makeSlug(form.slug || form.title) || `project-${Date.now().toString(36)}`;
+    const normalizedLiveUrl = normalizeUrlInput(form.liveDemoUrl);
+    const normalizedGithubUrl = normalizeUrlInput(form.githubUrl);
+
     setSaving(true);
     const payload = {
       title: form.title.trim(),
-      slug: makeSlug(form.slug || form.title),
+      slug: computedSlug,
       shortDescription: form.shortDescription.trim(),
       fullDescription: form.fullDescription.trim(),
       thumbnail: form.thumbnail,
@@ -133,8 +137,8 @@ export function ProjectsManager({
         .map((t) => t.trim())
         .filter(Boolean),
       category: form.category.trim() || 'Full-Stack MERN',
-      liveDemoUrl: form.liveDemoUrl.trim(),
-      githubUrl: form.githubUrl.trim(),
+      liveDemoUrl: normalizedLiveUrl,
+      githubUrl: normalizedGithubUrl,
       featured: form.featured,
       status: form.status,
       completionDate: form.completionDate || undefined,
@@ -504,13 +508,13 @@ export function ProjectsManager({
 
             <div>
               <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                Project Slug *
+                Project Slug
               </label>
               <input
                 type="text"
-                required
                 value={form.slug}
                 onChange={(e) => setForm((prev) => ({ ...prev, slug: e.target.value }))}
+                placeholder="auto-generated-from-title"
                 className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#07090F] px-3 py-2 font-mono text-xs text-slate-900 dark:text-white focus:border-[#3B82F6] focus:outline-none"
               />
             </div>
@@ -611,6 +615,9 @@ export function ProjectsManager({
                 type="url"
                 value={form.liveDemoUrl}
                 onChange={(e) => setForm((prev) => ({ ...prev, liveDemoUrl: e.target.value }))}
+                onBlur={(e) =>
+                  setForm((prev) => ({ ...prev, liveDemoUrl: normalizeUrlInput(e.target.value) }))
+                }
                 placeholder="https://..."
                 className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#07090F] px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-[#3B82F6] focus:outline-none"
               />
@@ -624,6 +631,9 @@ export function ProjectsManager({
                 type="url"
                 value={form.githubUrl}
                 onChange={(e) => setForm((prev) => ({ ...prev, githubUrl: e.target.value }))}
+                onBlur={(e) =>
+                  setForm((prev) => ({ ...prev, githubUrl: normalizeUrlInput(e.target.value) }))
+                }
                 placeholder="https://github.com/..."
                 className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#07090F] px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-[#3B82F6] focus:outline-none"
               />

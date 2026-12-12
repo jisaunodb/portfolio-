@@ -66,8 +66,13 @@ export function ExperienceManager({ onNotify }: ExperienceManagerProps) {
 
   const handleSave = async (e: FormEvent) => {
     e.preventDefault();
-    if (!form.title.trim() || !form.organization.trim() || !form.startDate.trim()) {
-      onNotify('error', 'Position/Degree, organization, and start date are required.');
+    if (
+      !form.title.trim() ||
+      !form.organization.trim() ||
+      !form.startDate.trim() ||
+      !form.description.trim()
+    ) {
+      onNotify('error', 'Position/Degree, organization, start date, and description are required.');
       return;
     }
 

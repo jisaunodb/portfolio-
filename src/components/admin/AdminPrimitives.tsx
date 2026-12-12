@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { AlertTriangle, CheckCircle2, ImagePlus, Loader2, Trash2, X } from 'lucide-react';
-import { adminApi, extractApiError } from '../../services/api';
+import { adminApi, extractApiError, normalizeUrlInput } from '../../services/api';
 import type { MediaAsset } from '../../types/portfolio';
 
 export interface ToastItem {
@@ -223,10 +223,14 @@ export function ImageUploadField({
           <input
             type="url"
             value={value.url}
-            onChange={(e) => onChange({ url: e.target.value, publicId: value.publicId || '' })}
-            placeholder="Or paste an HTTPS image URL"
+            onChange={(e) => onChange({ url: e.target.value, publicId: '' })}
+            onBlur={(e) => onChange({ url: normalizeUrlInput(e.target.value), publicId: '' })}
+            placeholder="Or paste a direct HTTPS image URL"
             className="w-full rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#07090F] px-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#3B82F6] focus:outline-none"
           />
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            Upload JPG, PNG, WebP or GIF (max 4 MB) or paste any direct HTTPS image URL.
+          </p>
         </div>
       </div>
     </div>

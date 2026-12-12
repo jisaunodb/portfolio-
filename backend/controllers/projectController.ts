@@ -19,7 +19,8 @@ export async function adminListProjects(_req: Request, res: Response) {
 export async function adminCreateProject(req: Request, res: Response) {
   const title = sanitizeString(req.body?.title, 140);
   const rawSlug = sanitizeString(req.body?.slug, 160);
-  const slug = toSlug(rawSlug || title);
+  const derivedSlug = toSlug(rawSlug || title);
+  const slug = derivedSlug || (title ? `project-${Date.now().toString(36)}` : '');
   const shortDescription = sanitizeString(req.body?.shortDescription, 360);
   const fullDescription = sanitizeString(req.body?.fullDescription, 8000);
   const category = sanitizeString(req.body?.category, 80);
@@ -97,13 +98,25 @@ export async function adminUpdateProject(req: Request, res: Response) {
   }
 
   if (typeof req.body?.shortDescription === 'string') {
-    project.shortDescription = sanitizeString(req.body.shortDescription, 360);
+    const shortDescription = sanitizeString(req.body.shortDescription, 360);
+    if (!shortDescription) {
+      return res.status(400).json({ error: 'Short description cannot be empty.' });
+    }
+    project.shortDescription = shortDescription;
   }
   if (typeof req.body?.fullDescription === 'string') {
-    project.fullDescription = sanitizeString(req.body.fullDescription, 8000);
+    const fullDescription = sanitizeString(req.body.fullDescription, 8000);
+    if (!fullDescription) {
+      return res.status(400).json({ error: 'Full description cannot be empty.' });
+    }
+    project.fullDescription = fullDescription;
   }
   if (typeof req.body?.category === 'string') {
-    project.category = sanitizeString(req.body.category, 80);
+    const category = sanitizeString(req.body.category, 80);
+    if (!category) {
+      return res.status(400).json({ error: 'Category cannot be empty.' });
+    }
+    project.category = category;
   }
   if (req.body?.technologies !== undefined) {
     project.technologies = sanitizeStringArray(req.body.technologies, 25, 50);

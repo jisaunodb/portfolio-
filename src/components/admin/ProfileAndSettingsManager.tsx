@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ExternalLink, MessageCircle, Save } from 'lucide-react';
-import { adminApi, extractApiError } from '../../services/api';
+import { adminApi, extractApiError, normalizeUrlInput } from '../../services/api';
 import type { PublicProfile, PublicSettings } from '../../types/portfolio';
 import { ImageUploadField } from './AdminPrimitives';
 
@@ -26,7 +26,14 @@ export function ProfileManager({
     if (!profile) return;
     setSaving(true);
     try {
-      const updated = await adminApi.updateProfile(profile);
+      const payload: PublicProfile = {
+        ...profile,
+        githubUrl: normalizeUrlInput(profile.githubUrl),
+        linkedinUrl: normalizeUrlInput(profile.linkedinUrl),
+        facebookUrl: normalizeUrlInput(profile.facebookUrl),
+        resumePdfUrl: normalizeUrlInput(profile.resumePdfUrl),
+      };
+      const updated = await adminApi.updateProfile(payload);
       setProfile(updated);
       onNotify('success', 'Profile settings updated on public portfolio.');
     } catch (err) {
@@ -163,6 +170,7 @@ export function ProfileManager({
             type="url"
             value={profile.githubUrl}
             onChange={(e) => setProfile({ ...profile, githubUrl: e.target.value })}
+            onBlur={(e) => setProfile({ ...profile, githubUrl: normalizeUrlInput(e.target.value) })}
             className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#07090F] px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-[#3B82F6] focus:outline-none"
           />
         </div>
@@ -175,6 +183,9 @@ export function ProfileManager({
             type="url"
             value={profile.linkedinUrl}
             onChange={(e) => setProfile({ ...profile, linkedinUrl: e.target.value })}
+            onBlur={(e) =>
+              setProfile({ ...profile, linkedinUrl: normalizeUrlInput(e.target.value) })
+            }
             className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#07090F] px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-[#3B82F6] focus:outline-none"
           />
         </div>
@@ -187,6 +198,9 @@ export function ProfileManager({
             type="url"
             value={profile.facebookUrl}
             onChange={(e) => setProfile({ ...profile, facebookUrl: e.target.value })}
+            onBlur={(e) =>
+              setProfile({ ...profile, facebookUrl: normalizeUrlInput(e.target.value) })
+            }
             className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#07090F] px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-[#3B82F6] focus:outline-none"
           />
         </div>
@@ -199,6 +213,9 @@ export function ProfileManager({
             type="url"
             value={profile.resumePdfUrl}
             onChange={(e) => setProfile({ ...profile, resumePdfUrl: e.target.value })}
+            onBlur={(e) =>
+              setProfile({ ...profile, resumePdfUrl: normalizeUrlInput(e.target.value) })
+            }
             placeholder="https://..."
             className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#07090F] px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-[#3B82F6] focus:outline-none"
           />

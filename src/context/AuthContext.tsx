@@ -39,6 +39,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     refreshAuth();
   }, [refreshAuth]);
 
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      setAdmin(null);
+      setLoading(false);
+    };
+    window.addEventListener('admin:unauthorized', handleUnauthorized);
+    return () => {
+      window.removeEventListener('admin:unauthorized', handleUnauthorized);
+    };
+  }, []);
+
   const login = async (email: string, password: string) => {
     const { admin: loggedIn } = await authApi.login({ email, password });
     setAdmin(loggedIn);

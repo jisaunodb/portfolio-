@@ -1,7 +1,7 @@
 import type { CookieOptions, NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { isDatabaseConnected } from '../config/db.js';
-import { getAllowedOrigins, getJwtExpiresIn, getJwtSecret } from '../config/env.js';
+import { getAllowedOrigins, getJwtExpiresIn, resolveJwtSecret } from '../config/env.js';
 import { Admin } from '../models/Admin.js';
 
 export const ADMIN_COOKIE_NAME = 'admin_token';
@@ -16,7 +16,15 @@ export interface AuthenticatedRequest extends Request {
 
 export function isSecureTransport(req: Request): boolean {
   const proto = String(req.headers['x-forwarded-proto'] || '').toLowerCase();
-  return req.secure || proto.includes('https') || process.env.NODE_ENV === 'production';
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '')
+    .split(',')[0]
+    .trim();
+  const isLocalHost = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host);
+  return (
+    req.secure ||
+    proto.includes('https') ||
+    (process.env.NODE_ENV === 'production' && !isLocalHost)
+  );
 }
 
 export function getAuthCookieOptions(req: Request): CookieOptions & { partitioned?: boolean } {
@@ -34,8 +42,9 @@ export function getAuthCookieOptions(req: Request): CookieOptions & { partitione
   return base;
 }
 
-export function signAdminToken(adminId: string, email: string): string {
-  return jwt.sign({ sub: adminId, email, role: 'admin' }, getJwtSecret(), {
+export async function signAdminToken(adminId: string, email: string): Promise<string> {
+  const secret = await resolveJwtSecret();
+  return jwt.sign({ sub: adminId, email, role: 'admin' }, secret, {
     expiresIn: getJwtExpiresIn() as jwt.SignOptions['expiresIn'],
   });
 }
@@ -101,7 +110,8 @@ export async function requireAdmin(
   }
 
   try {
-    const decoded = jwt.verify(token, getJwtSecret()) as jwt.JwtPayload;
+    const secret = await resolveJwtSecret();
+    const decoded = jwt.verify(token, secret) as jwt.JwtPayload;
     if (!decoded || typeof decoded.sub !== 'string' || decoded.role !== 'admin') {
       return res.status(401).json({ error: 'Invalid session token.' });
     }

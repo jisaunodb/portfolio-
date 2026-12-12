@@ -60,6 +60,35 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (
+      typeof window !== 'undefined' &&
+      axios.isAxiosError(error) &&
+      error.response?.status === 401
+    ) {
+      const requestUrl = String(error.config?.url || '');
+      if (requestUrl.includes('/api/admin/')) {
+        window.dispatchEvent(new CustomEvent('admin:unauthorized'));
+      }
+    }
+    return Promise.reject(error);
+  },
+);
+
+export function normalizeUrlInput(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  if (/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed)) {
+    return trimmed;
+  }
+  if (/^[a-z0-9.-]+\.[a-z]{2,}(\/|$|\?|#)/i.test(trimmed)) {
+    return `https://${trimmed}`;
+  }
+  return trimmed;
+}
+
 export function extractApiError(err: unknown, fallback = 'Request failed.'): string {
   if (axios.isAxiosError(err)) {
     const data = err.response?.data as { error?: string; message?: string } | undefined;
@@ -67,6 +96,9 @@ export function extractApiError(err: unknown, fallback = 'Request failed.'): str
       return data.error || data.message || fallback;
     }
     if (err.response) {
+      if (err.response.status === 401) {
+        return 'Your admin session expired. Please sign in again.';
+      }
       if (err.response.status === 404) {
         return 'API endpoint not found (404). Make sure the backend API deployment is active.';
       }

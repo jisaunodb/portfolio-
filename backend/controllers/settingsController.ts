@@ -10,9 +10,17 @@ import { Skill } from '../models/Skill.js';
 import { DEFAULT_PUBLIC_SETTINGS } from '../scripts/defaults.js';
 
 export async function adminGetSettings(_req: Request, res: Response) {
-  let settings = await Settings.findOne({ singletonKey: 'primary' }).lean();
+  let settings = await Settings.findOne({ singletonKey: 'primary' })
+    .select('whatsappNumber whatsappEnabled whatsappDefaultMessage')
+    .lean();
   if (!settings) {
-    settings = await Settings.create({ singletonKey: 'primary', ...DEFAULT_PUBLIC_SETTINGS });
+    const created = await Settings.create({ singletonKey: 'primary', ...DEFAULT_PUBLIC_SETTINGS });
+    settings = {
+      _id: created._id,
+      whatsappNumber: created.whatsappNumber,
+      whatsappEnabled: created.whatsappEnabled,
+      whatsappDefaultMessage: created.whatsappDefaultMessage,
+    };
   }
   return res.json({ settings });
 }
@@ -34,7 +42,14 @@ export async function adminUpdateSettings(req: Request, res: Response) {
   }
 
   await settings.save();
-  return res.json({ settings });
+  return res.json({
+    settings: {
+      _id: settings._id,
+      whatsappNumber: settings.whatsappNumber,
+      whatsappEnabled: settings.whatsappEnabled,
+      whatsappDefaultMessage: settings.whatsappDefaultMessage,
+    },
+  });
 }
 
 export async function adminGetOverview(_req: Request, res: Response) {

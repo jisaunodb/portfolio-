@@ -5,6 +5,7 @@ export interface ISettings extends Document {
   whatsappNumber: string;
   whatsappEnabled: boolean;
   whatsappDefaultMessage: string;
+  jwtSigningSecret?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -19,6 +20,11 @@ const settingsSchema = new Schema<ISettings>(
       default: 'Hello FOYJUR RAHMAN, I visited your portfolio and would like to discuss a project.',
       trim: true,
       maxlength: 400,
+    },
+    jwtSigningSecret: {
+      type: String,
+      default: '',
+      select: false,
     },
   },
   { timestamps: true },

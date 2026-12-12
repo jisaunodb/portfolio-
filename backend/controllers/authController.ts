@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import { isCloudinaryConfigured } from '../config/cloudinary.js';
 import { getDatabaseDiagnostics, isDatabaseConnected } from '../config/db.js';
+import { cleanEnv } from '../config/env.js';
 import {
   ADMIN_COOKIE_NAME,
   getAuthCookieOptions,
@@ -13,8 +14,8 @@ import { Admin } from '../models/Admin.js';
 import { ensureInitialContentSeeded } from '../scripts/defaults.js';
 
 function getEnvAdminCredentials(): { email: string; password: string } | null {
-  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  const password = process.env.ADMIN_PASSWORD?.trim();
+  const email = cleanEnv(process.env.ADMIN_EMAIL).toLowerCase();
+  const password = cleanEnv(process.env.ADMIN_PASSWORD);
   if (email && password) {
     return { email, password };
   }
@@ -89,7 +90,7 @@ export async function bootstrapAdmin(req: Request, res: Response) {
 
   await ensureInitialContentSeeded();
 
-  const token = signAdminToken(String(admin._id), admin.email);
+  const token = await signAdminToken(String(admin._id), admin.email);
   res.cookie(ADMIN_COOKIE_NAME, token, getAuthCookieOptions(req));
 
   return res.status(201).json({
@@ -141,7 +142,7 @@ export async function loginAdmin(req: Request, res: Response) {
 
     await ensureInitialContentSeeded();
 
-    const token = signAdminToken(String(admin._id), admin.email);
+    const token = await signAdminToken(String(admin._id), admin.email);
     res.cookie(ADMIN_COOKIE_NAME, token, getAuthCookieOptions(req));
 
     return res.json({
@@ -166,7 +167,7 @@ export async function loginAdmin(req: Request, res: Response) {
   admin.lastLoginAt = new Date();
   await admin.save();
 
-  const token = signAdminToken(String(admin._id), admin.email);
+  const token = await signAdminToken(String(admin._id), admin.email);
   res.cookie(ADMIN_COOKIE_NAME, token, getAuthCookieOptions(req));
 
   return res.json({
