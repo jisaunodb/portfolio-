@@ -211,35 +211,35 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
 ];
 
-// Honest, non-invented default metrics that the user can directly edit and persist locally.
+// Default career metrics managed from the Admin Dashboard and stored in MongoDB.
 export const DEFAULT_EDITABLE_STATS: EditableStat[] = [
   {
-    id: 'stat-1',
+    id: 'stat-projects',
     label: 'Completed Projects',
-    value: '0',
-    unit: '+',
-    note: 'Click Edit Stats to enter your verified project count',
-  },
-  {
-    id: 'stat-2',
-    label: 'Years Coding',
-    value: '0',
-    unit: '+',
-    note: 'Update with your real hands-on engineering timeline',
-  },
-  {
-    id: 'stat-3',
-    label: 'Core Technologies',
     value: '10',
-    unit: '',
+    unit: '+',
+    note: 'Full-stack web applications, APIs & production systems delivered',
+  },
+  {
+    id: 'stat-years',
+    label: 'Years Coding',
+    value: '2',
+    unit: '+',
+    note: 'Hands-on full-stack MERN & JavaScript/TypeScript development',
+  },
+  {
+    id: 'stat-tech',
+    label: 'Core Technologies',
+    value: '15',
+    unit: '+',
     note: 'MongoDB, Express, React, Node.js, TypeScript, PostgreSQL & more',
   },
   {
-    id: 'stat-4',
-    label: 'Dedicated Service Areas',
-    value: '6',
-    unit: '',
-    note: 'End-to-end capabilities from UI to database optimization',
+    id: 'stat-clients',
+    label: 'Client Service Projects',
+    value: '5',
+    unit: '+',
+    note: 'Custom client solutions, dashboards & full-stack web services',
   },
 ];
 

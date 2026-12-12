@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ExternalLink, MessageCircle, Save } from 'lucide-react';
+import { BarChart3, ExternalLink, MessageCircle, Plus, RotateCcw, Save, Trash2 } from 'lucide-react';
+import { DEFAULT_EDITABLE_STATS } from '../../data/portfolioData';
 import { adminApi, extractApiError, normalizeUrlInput } from '../../services/api';
-import type { PublicProfile, PublicSettings } from '../../types/portfolio';
+import type { PortfolioStatItem, PublicProfile, PublicSettings } from '../../types/portfolio';
 import { ImageUploadField } from './AdminPrimitives';
 
 export function ProfileManager({
@@ -16,7 +17,15 @@ export function ProfileManager({
   useEffect(() => {
     adminApi
       .getProfile()
-      .then((p) => setProfile(p))
+      .then((p) =>
+        setProfile({
+          ...p,
+          portfolioStats:
+            p.portfolioStats && p.portfolioStats.length > 0
+              ? p.portfolioStats
+              : DEFAULT_EDITABLE_STATS,
+        }),
+      )
       .catch((err) => onNotify('error', extractApiError(err, 'Failed to load profile.')))
       .finally(() => setLoading(false));
   }, []);
@@ -24,6 +33,11 @@ export function ProfileManager({
   const handleSave = async (e: FormEvent) => {
     e.preventDefault();
     if (!profile) return;
+    const stats = (profile.portfolioStats || []).filter((s) => s.label.trim() && s.value.trim());
+    if (stats.length === 0) {
+      onNotify('error', 'Keep at least one portfolio statistic with a value and label.');
+      return;
+    }
     setSaving(true);
     try {
       const payload: PublicProfile = {
@@ -32,10 +46,17 @@ export function ProfileManager({
         linkedinUrl: normalizeUrlInput(profile.linkedinUrl),
         facebookUrl: normalizeUrlInput(profile.facebookUrl),
         resumePdfUrl: normalizeUrlInput(profile.resumePdfUrl),
+        portfolioStats: stats,
       };
       const updated = await adminApi.updateProfile(payload);
-      setProfile(updated);
-      onNotify('success', 'Profile settings updated on public portfolio.');
+      setProfile({
+        ...updated,
+        portfolioStats:
+          updated.portfolioStats && updated.portfolioStats.length > 0
+            ? updated.portfolioStats
+            : DEFAULT_EDITABLE_STATS,
+      });
+      onNotify('success', 'Profile & portfolio statistics saved to public portfolio.');
     } catch (err) {
       onNotify('error', extractApiError(err, 'Failed to save profile settings.'));
     } finally {
@@ -46,6 +67,52 @@ export function ProfileManager({
   if (loading || !profile) {
     return <div className="h-64 animate-pulse rounded-xl bg-white dark:bg-[#0D111C]" />;
   }
+
+  const currentStats = profile.portfolioStats || DEFAULT_EDITABLE_STATS;
+
+  const handleStatChange = (id: string, field: keyof PortfolioStatItem, val: string) => {
+    setProfile({
+      ...profile,
+      portfolioStats: currentStats.map((item) =>
+        item.id === id ? { ...item, [field]: val } : item,
+      ),
+    });
+  };
+
+  const handleAddStat = () => {
+    if (currentStats.length >= 8) {
+      onNotify('error', 'Maximum of 8 portfolio statistics supported.');
+      return;
+    }
+    setProfile({
+      ...profile,
+      portfolioStats: [
+        ...currentStats,
+        {
+          id: `stat-${Date.now()}`,
+          label: 'Custom Metric',
+          value: '0',
+          unit: '+',
+          note: 'Verified career highlight',
+        },
+      ],
+    });
+  };
+
+  const handleRemoveStat = (id: string) => {
+    if (currentStats.length <= 1) return;
+    setProfile({
+      ...profile,
+      portfolioStats: currentStats.filter((item) => item.id !== id),
+    });
+  };
+
+  const handleResetStats = () => {
+    setProfile({
+      ...profile,
+      portfolioStats: DEFAULT_EDITABLE_STATS,
+    });
+  };
 
   return (
     <form
@@ -222,6 +289,124 @@ export function ProfileManager({
         </div>
       </div>
 
+      {/* Portfolio Statistics Manager */}
+      <div className="space-y-4 border-t border-slate-200 dark:border-white/[0.08] pt-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-2.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#3B82F6]/30 bg-[#3B82F6]/10 text-[#3B82F6]">
+              <BarChart3 className="h-4 w-4" />
+            </div>
+            <div>
+              <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+                Portfolio Statistics (About Section)
+              </h3>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Public career numbers shown in your About section (saved to MongoDB).
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleResetStats}
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/15 px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.04]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>Reset Defaults</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleAddStat}
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#3B82F6]/40 bg-[#3B82F6]/10 px-3 py-1.5 text-xs font-semibold text-[#3B82F6] dark:text-[#60A5FA] hover:bg-[#3B82F6]/20"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              <span>Add Metric</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {currentStats.map((stat, idx) => (
+            <div
+              key={stat.id}
+              className="space-y-3 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#07090F] p-4"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  Metric #{idx + 1}
+                </span>
+                {currentStats.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveStat(stat.id)}
+                    aria-label={`Remove ${stat.label}`}
+                    className="rounded p-1 text-slate-400 hover:text-rose-500"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-3 gap-2">
+                <div className="col-span-2">
+                  <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                    Number / Value *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={stat.value}
+                    onChange={(e) => handleStatChange(stat.id, 'value', e.target.value)}
+                    placeholder="10"
+                    className="mt-1 w-full rounded-md border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] px-2.5 py-1.5 font-mono text-xs text-slate-900 dark:text-white focus:border-[#3B82F6] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                    Suffix
+                  </label>
+                  <input
+                    type="text"
+                    value={stat.unit}
+                    onChange={(e) => handleStatChange(stat.id, 'unit', e.target.value)}
+                    placeholder="+"
+                    className="mt-1 w-full rounded-md border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] px-2.5 py-1.5 font-mono text-xs text-slate-900 dark:text-white focus:border-[#3B82F6] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                  Title / Label *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={stat.label}
+                  onChange={(e) => handleStatChange(stat.id, 'label', e.target.value)}
+                  placeholder="Completed Projects"
+                  className="mt-1 w-full rounded-md border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white focus:border-[#3B82F6] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                  Description Note
+                </label>
+                <input
+                  type="text"
+                  value={stat.note}
+                  onChange={(e) => handleStatChange(stat.id, 'note', e.target.value)}
+                  placeholder="Short description..."
+                  className="mt-1 w-full rounded-md border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0D111C] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white focus:border-[#3B82F6] focus:outline-none"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="flex justify-end border-t border-slate-200 dark:border-white/[0.08] pt-4">
         <button
           type="submit"
@@ -229,7 +414,7 @@ export function ProfileManager({
           className="inline-flex min-h-[42px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#2563EB] disabled:opacity-60"
         >
           <Save className="h-4 w-4" />
-          <span>{saving ? 'Saving...' : 'Save Profile Settings'}</span>
+          <span>{saving ? 'Saving...' : 'Save Profile & Stats'}</span>
         </button>
       </div>
     </form>

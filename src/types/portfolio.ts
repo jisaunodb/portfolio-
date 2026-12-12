@@ -68,6 +68,14 @@ export interface ExperienceItem {
   displayOrder: number;
 }
 
+export interface PortfolioStatItem {
+  id: string;
+  label: string;
+  value: string;
+  unit: string;
+  note: string;
+}
+
 export interface PublicProfile {
   fullName: string;
   professionalTitle: string;
@@ -82,6 +90,7 @@ export interface PublicProfile {
   whatsappNumber: string;
   resumePdfUrl: string;
   availabilityStatus: string;
+  portfolioStats?: PortfolioStatItem[];
 }
 
 export interface PublicSettings {

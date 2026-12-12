@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  Check,
   Code2,
   Compass,
   Cpu,
@@ -8,21 +7,13 @@ import {
   Globe,
   Layers,
   Palette,
-  Pencil,
-  Plus,
-  RotateCcw,
   Server,
   ShieldCheck,
   Sparkles,
   Terminal,
-  Trash2,
   Wrench,
 } from 'lucide-react';
-import {
-  DEFAULT_EDITABLE_STATS,
-  PROFILE,
-  type EditableStat,
-} from '../data/portfolioData';
+import { DEFAULT_EDITABLE_STATS, PROFILE } from '../data/portfolioData';
 import {
   SKILL_CATEGORIES,
   type ExperienceItem,
@@ -31,8 +22,6 @@ import {
   type SkillItem,
 } from '../types/portfolio';
 
-const STATS_STORAGE_KEY = 'foyzur_portfolio_stats_v1';
-
 interface AboutSectionProps {
   profile: PublicProfile;
   experiences: ExperienceItem[];
@@ -40,22 +29,6 @@ interface AboutSectionProps {
 }
 
 export function AboutSection({ profile, experiences, skills }: AboutSectionProps) {
-  const [stats, setStats] = useState<EditableStat[]>(() => {
-    try {
-      const saved = localStorage.getItem(STATS_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
-        }
-      }
-    } catch {
-      // Fallback to default non-invented baseline stats
-    }
-    return DEFAULT_EDITABLE_STATS;
-  });
-
-  const [isEditingStats, setIsEditingStats] = useState(false);
   const [activeExpKey, setActiveExpKey] = useState<string>('');
   const [selectedSkillCategory, setSelectedSkillCategory] = useState<'All' | SkillCategory>('All');
 
@@ -65,42 +38,10 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
     }
   }, [experiences, activeExpKey]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(stats));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [stats]);
-
-  const handleStatChange = (id: string, field: keyof EditableStat, nextValue: string) => {
-    setStats((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, [field]: nextValue } : item)),
-    );
-  };
-
-  const handleAddStat = () => {
-    const newId = `stat-${Date.now()}`;
-    setStats((prev) => [
-      ...prev,
-      {
-        id: newId,
-        label: 'Custom Metric',
-        value: '0',
-        unit: '',
-        note: 'Verified personal milestone',
-      },
-    ]);
-  };
-
-  const handleRemoveStat = (id: string) => {
-    if (stats.length <= 1) return;
-    setStats((prev) => prev.filter((item) => item.id !== id));
-  };
-
-  const handleResetStats = () => {
-    setStats(DEFAULT_EDITABLE_STATS);
-  };
+  const stats =
+    profile.portfolioStats && profile.portfolioStats.length > 0
+      ? profile.portfolioStats
+      : DEFAULT_EDITABLE_STATS;
 
   const pillars = [
     {
@@ -380,62 +321,15 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
           )}
         </div>
 
-        {/* Editable Statistics Row */}
+        {/* Portfolio Statistics Row (managed from Admin Dashboard) */}
         <div className="mt-8 sm:mt-10 rounded-xl border border-white/[0.08] bg-[#0D111C] p-5 sm:p-8">
-          <div className="flex flex-col items-start justify-between gap-4 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center">
-            <div>
-              <h3 className="font-display text-lg font-semibold text-white">
-                Editable Portfolio Statistics
-              </h3>
-              <p className="mt-1 text-xs text-slate-400">
-                Transparent, self-managed metrics—update with verified numbers anytime.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              {isEditingStats && (
-                <>
-                  <button
-                    type="button"
-                    onClick={handleAddStat}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 transition-colors hover:border-white/30 hover:text-white"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    <span>Add Metric</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleResetStats}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-slate-300 whitespace-nowrap shrink-0 transition-colors hover:border-white/30 hover:text-white"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    <span>Reset</span>
-                  </button>
-                </>
-              )}
-
-              <button
-                type="button"
-                onClick={() => setIsEditingStats((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                  isEditingStats
-                    ? 'bg-[#06B6D4] text-[#07090F] hover:bg-[#22D3EE]'
-                    : 'border border-[#3B82F6]/40 bg-[#3B82F6]/15 text-[#93C5FD] hover:bg-[#3B82F6]/25 hover:text-white'
-                }`}
-              >
-                {isEditingStats ? (
-                  <>
-                    <Check className="h-3.5 w-3.5" />
-                    <span>Save Stats</span>
-                  </>
-                ) : (
-                  <>
-                    <Pencil className="h-3.5 w-3.5" />
-                    <span>Edit Stats</span>
-                  </>
-                )}
-              </button>
-            </div>
+          <div className="border-b border-white/[0.08] pb-4">
+            <h3 className="font-display text-lg font-semibold text-white">
+              Portfolio Statistics
+            </h3>
+            <p className="mt-1 text-xs text-slate-400">
+              Verified engineering milestones and project delivery metrics.
+            </p>
           </div>
 
           <div className="mt-6 grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -444,69 +338,15 @@ export function AboutSection({ profile, experiences, skills }: AboutSectionProps
                 key={stat.id}
                 className="flex min-w-0 flex-col justify-between rounded-lg border border-white/[0.07] bg-[#101524] p-4 sm:p-5"
               >
-                {isEditingStats ? (
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-medium text-slate-400">
-                        Metric Value &amp; Suffix
-                      </span>
-                      {stats.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveStat(stat.id)}
-                          aria-label={`Remove ${stat.label}`}
-                          className="text-slate-500 transition-colors hover:text-rose-400"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      )}
-                    </div>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        value={stat.value}
-                        onChange={(e) => handleStatChange(stat.id, 'value', e.target.value)}
-                        aria-label="Statistic value"
-                        placeholder="0"
-                        className="w-2/3 rounded-md border border-white/15 bg-[#07090F] px-2.5 py-1.5 font-mono text-sm text-white focus:border-[#3B82F6] focus:outline-none"
-                      />
-                      <input
-                        type="text"
-                        value={stat.unit}
-                        onChange={(e) => handleStatChange(stat.id, 'unit', e.target.value)}
-                        aria-label="Statistic unit"
-                        placeholder="+"
-                        className="w-1/3 rounded-md border border-white/15 bg-[#07090F] px-2.5 py-1.5 font-mono text-sm text-white focus:border-[#3B82F6] focus:outline-none"
-                      />
-                    </div>
-                    <input
-                      type="text"
-                      value={stat.label}
-                      onChange={(e) => handleStatChange(stat.id, 'label', e.target.value)}
-                      aria-label="Statistic label"
-                      placeholder="Label"
-                      className="w-full rounded-md border border-white/15 bg-[#07090F] px-2.5 py-1.5 text-xs font-medium text-white focus:border-[#3B82F6] focus:outline-none"
-                    />
-                    <input
-                      type="text"
-                      value={stat.note}
-                      onChange={(e) => handleStatChange(stat.id, 'note', e.target.value)}
-                      aria-label="Statistic note"
-                      placeholder="Context note"
-                      className="w-full rounded-md border border-white/15 bg-[#07090F] px-2.5 py-1.5 text-xs text-slate-300 focus:border-[#3B82F6] focus:outline-none"
-                    />
+                <div>
+                  <div className="font-display text-3xl font-bold tracking-tight text-white tabular-nums">
+                    {stat.value}
+                    <span className="text-[#38BDF8]">{stat.unit}</span>
                   </div>
-                ) : (
-                  <>
-                    <div>
-                      <div className="font-display text-3xl font-bold tracking-tight text-white tabular-nums">
-                        {stat.value}
-                        <span className="text-[#38BDF8]">{stat.unit}</span>
-                      </div>
-                      <div className="mt-2 text-sm font-semibold text-slate-200">{stat.label}</div>
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-400">{stat.note}</p>
-                  </>
+                  <div className="mt-2 text-sm font-semibold text-slate-200">{stat.label}</div>
+                </div>
+                {stat.note && (
+                  <p className="mt-2 text-xs leading-relaxed text-slate-400">{stat.note}</p>
                 )}
               </div>
             ))}

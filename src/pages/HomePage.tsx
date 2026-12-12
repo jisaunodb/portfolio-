@@ -7,6 +7,7 @@ import { Navbar } from '../components/Navbar';
 import { ServicesSection } from '../components/ServicesSection';
 import { WhatsAppFloat } from '../components/WhatsAppFloat';
 import { WorkShowcase } from '../components/WorkShowcase';
+import { DEFAULT_EDITABLE_STATS } from '../data/portfolioData';
 import { publicApi } from '../services/api';
 import type {
   ExperienceItem,
@@ -33,6 +34,7 @@ const FALLBACK_PROFILE: PublicProfile = {
   whatsappNumber: '8801873992652',
   resumePdfUrl: '',
   availabilityStatus: 'AVAILABLE FOR PROJECTS',
+  portfolioStats: DEFAULT_EDITABLE_STATS,
 };
 
 const FALLBACK_SETTINGS: PublicSettings = {

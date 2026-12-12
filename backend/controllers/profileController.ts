@@ -7,15 +7,43 @@ import {
   sanitizeMediaAsset,
   sanitizeString,
 } from '../middleware/validate.js';
-import { Profile } from '../models/Profile.js';
-import { DEFAULT_PUBLIC_PROFILE } from '../scripts/defaults.js';
+import { Profile, type PortfolioStatItem } from '../models/Profile.js';
+import { DEFAULT_PORTFOLIO_STATS, DEFAULT_PUBLIC_PROFILE } from '../scripts/defaults.js';
+
+function sanitizePortfolioStats(raw: unknown): PortfolioStatItem[] | null {
+  if (!Array.isArray(raw)) return null;
+  const cleaned: PortfolioStatItem[] = [];
+  for (let i = 0; i < Math.min(raw.length, 8); i++) {
+    const item = raw[i];
+    if (!item || typeof item !== 'object') continue;
+    const obj = item as Record<string, unknown>;
+    const label = sanitizeString(obj.label, 80);
+    const value = sanitizeString(obj.value, 20);
+    if (!label || !value) continue;
+    cleaned.push({
+      id: sanitizeString(obj.id, 60) || `stat-${i + 1}`,
+      label,
+      value,
+      unit: sanitizeString(obj.unit, 12),
+      note: sanitizeString(obj.note, 200),
+    });
+  }
+  return cleaned;
+}
 
 export async function adminGetProfile(_req: Request, res: Response) {
   let profile = await Profile.findOne({ singletonKey: 'primary' }).lean();
   if (!profile) {
     profile = await Profile.create({ singletonKey: 'primary', ...DEFAULT_PUBLIC_PROFILE });
   }
-  return res.json({ profile });
+  const normalizedProfile = {
+    ...profile,
+    portfolioStats:
+      Array.isArray(profile.portfolioStats) && profile.portfolioStats.length > 0
+        ? profile.portfolioStats
+        : DEFAULT_PORTFOLIO_STATS,
+  };
+  return res.json({ profile: normalizedProfile });
 }
 
 export async function adminUpdateProfile(req: Request, res: Response) {
@@ -72,6 +100,15 @@ export async function adminUpdateProfile(req: Request, res: Response) {
   }
   if (typeof req.body?.availabilityStatus === 'string') {
     profile.availabilityStatus = sanitizeString(req.body.availabilityStatus, 80);
+  }
+  if (req.body?.portfolioStats !== undefined) {
+    const stats = sanitizePortfolioStats(req.body.portfolioStats);
+    if (!stats || stats.length === 0) {
+      return res
+        .status(400)
+        .json({ error: 'Include at least one portfolio statistic with a value and label.' });
+    }
+    profile.portfolioStats = stats;
   }
 
   await profile.save();

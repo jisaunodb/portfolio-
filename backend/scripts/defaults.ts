@@ -4,6 +4,37 @@ import { Service } from '../models/Service.js';
 import { Settings } from '../models/Settings.js';
 import { Skill } from '../models/Skill.js';
 
+export const DEFAULT_PORTFOLIO_STATS = [
+  {
+    id: 'stat-projects',
+    label: 'Completed Projects',
+    value: '10',
+    unit: '+',
+    note: 'Full-stack web applications, APIs & production systems delivered',
+  },
+  {
+    id: 'stat-years',
+    label: 'Years Coding',
+    value: '2',
+    unit: '+',
+    note: 'Hands-on full-stack MERN & JavaScript/TypeScript development',
+  },
+  {
+    id: 'stat-tech',
+    label: 'Core Technologies',
+    value: '15',
+    unit: '+',
+    note: 'MongoDB, Express, React, Node.js, TypeScript, PostgreSQL & more',
+  },
+  {
+    id: 'stat-clients',
+    label: 'Client Service Projects',
+    value: '5',
+    unit: '+',
+    note: 'Custom client solutions, dashboards & full-stack web services',
+  },
+];
+
 export const DEFAULT_PUBLIC_PROFILE = {
   fullName: 'FOYJUR RAHMAN',
   professionalTitle: 'MERN Stack Developer | Full-Stack Web Developer',
@@ -20,6 +51,7 @@ export const DEFAULT_PUBLIC_PROFILE = {
   whatsappNumber: '8801873992652',
   resumePdfUrl: '',
   availabilityStatus: 'AVAILABLE FOR PROJECTS',
+  portfolioStats: DEFAULT_PORTFOLIO_STATS,
 };
 
 export const DEFAULT_PUBLIC_SETTINGS = {
@@ -243,6 +275,10 @@ export async function ensureInitialContentSeeded(): Promise<void> {
     }
     if (!existingProfile.whatsappNumber) {
       existingProfile.whatsappNumber = DEFAULT_PUBLIC_PROFILE.whatsappNumber;
+      profileChanged = true;
+    }
+    if (!Array.isArray(existingProfile.portfolioStats) || existingProfile.portfolioStats.length === 0) {
+      existingProfile.portfolioStats = DEFAULT_PORTFOLIO_STATS;
       profileChanged = true;
     }
     if (profileChanged) {

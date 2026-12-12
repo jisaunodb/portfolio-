@@ -11,6 +11,7 @@ import { Settings } from '../models/Settings.js';
 import { Skill } from '../models/Skill.js';
 import {
   DEFAULT_EXPERIENCES_SEED,
+  DEFAULT_PORTFOLIO_STATS,
   DEFAULT_PUBLIC_PROFILE,
   DEFAULT_PUBLIC_SETTINGS,
   DEFAULT_SERVICES_SEED,
@@ -86,8 +87,18 @@ export async function getPublicProfile(_req: Request, res: Response) {
     .select('-_id -singletonKey -__v')
     .lean();
 
+  const normalized = profile
+    ? {
+        ...profile,
+        portfolioStats:
+          Array.isArray(profile.portfolioStats) && profile.portfolioStats.length > 0
+            ? profile.portfolioStats
+            : DEFAULT_PORTFOLIO_STATS,
+      }
+    : DEFAULT_PUBLIC_PROFILE;
+
   return res.json({
-    profile: profile ?? DEFAULT_PUBLIC_PROFILE,
+    profile: normalized,
     source: profile ? 'database' : 'fallback',
   });
 }

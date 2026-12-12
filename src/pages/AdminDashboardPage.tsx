@@ -395,6 +395,14 @@ export function AdminDashboardPage() {
                     </button>
                     <button
                       type="button"
+                      onClick={() => setActiveTab('profile')}
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/15 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#3B82F6]"
+                    >
+                      <UserCog className="h-3.5 w-3.5" />
+                      <span>Profile &amp; Stats</span>
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => setActiveTab('whatsapp')}
                       className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/15 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#3B82F6]"
                     >
